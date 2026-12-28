@@ -1,0 +1,73 @@
+{
+  "version": "v2 semantic faults",
+  "seed": 42,
+  "rates": {
+    "dup": 0.01,
+    "null": 0.01,
+    "type_error": 0.005,
+    "invalid_price": 0.0025,
+    "invalid_volume": 0.0025
+  },
+  "files": {
+    "experiments/data/exp_10000_1.csv": {
+      "bytes": 504733,
+      "sha256": "65f2ce4d3d3d2698ee6c568a77e70cc7beb4d49413355726e671afd8085c9a96"
+    },
+    "experiments/data/exp_10000_2.csv": {
+      "bytes": 504733,
+      "sha256": "65f2ce4d3d3d2698ee6c568a77e70cc7beb4d49413355726e671afd8085c9a96"
+    },
+    "experiments/data/exp_10000_3.csv": {
+      "bytes": 504733,
+      "sha256": "65f2ce4d3d3d2698ee6c568a77e70cc7beb4d49413355726e671afd8085c9a96"
+    },
+    "experiments/data/exp_10000_4.csv": {
+      "bytes": 504733,
+      "sha256": "65f2ce4d3d3d2698ee6c568a77e70cc7beb4d49413355726e671afd8085c9a96"
+    },
+    "experiments/data/exp_10000_5.csv": {
+      "bytes": 504733,
+      "sha256": "65f2ce4d3d3d2698ee6c568a77e70cc7beb4d49413355726e671afd8085c9a96"
+    },
+    "experiments/data/exp_100000_1.csv": {
+      "bytes": 5046306,
+      "sha256": "2ffd3fe2dba7c0c929b829dbcda04c06ff22e71893d86e72e10ba1a7781cffdf"
+    },
+    "experiments/data/exp_100000_2.csv": {
+      "bytes": 5046306,
+      "sha256": "2ffd3fe2dba7c0c929b829dbcda04c06ff22e71893d86e72e10ba1a7781cffdf"
+    },
+    "experiments/data/exp_100000_3.csv": {
+      "bytes": 5046306,
+      "sha256": "2ffd3fe2dba7c0c929b829dbcda04c06ff22e71893d86e72e10ba1a7781cffdf"
+    },
+    "experiments/data/exp_100000_4.csv": {
+      "bytes": 5046306,
+      "sha256": "2ffd3fe2dba7c0c929b829dbcda04c06ff22e71893d86e72e10ba1a7781cffdf"
+    },
+    "experiments/data/exp_100000_5.csv": {
+      "bytes": 5046306,
+      "sha256": "2ffd3fe2dba7c0c929b829dbcda04c06ff22e71893d86e72e10ba1a7781cffdf"
+    },
+    "experiments/data/exp_500000_1.csv": {
+      "bytes": 25231226,
+      "sha256": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+    },
+    "experiments/data/exp_500000_2.csv": {
+      "bytes": 25231226,
+      "sha256": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+    },
+    "experiments/data/exp_500000_3.csv": {
+      "bytes": 25231226,
+      "sha256": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+    },
+    "experiments/data/exp_500000_4.csv": {
+      "bytes": 25231226,
+      "sha256": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+    },
+    "experiments/data/exp_500000_5.csv": {
+      "bytes": 25231226,
+      "sha256": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "input_file": "/tmp/exp_500000_2.csv",
+  "rows_in": 500000,
+  "rows_loaded": 0,
+  "rows_quarantined": 12531,
+  "duplicates_skipped": 492486,
+  "runtime_sec": 15.1634,
+  "file_hash": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+}

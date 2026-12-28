@@ -1,0 +1,116 @@
+[
+  {
+    "mode": "local",
+    "config": "full",
+    "rows": 10000,
+    "reps": 3,
+    "runtime_median_sec": 0.089,
+    "runtime_iqr_sec": [
+      0.0886,
+      0.09
+    ],
+    "runtime_median_ci95": [
+      0.0882,
+      0.091
+    ],
+    "rows_loaded_median": 9735,
+    "rows_quarantined_median": 265,
+    "rerun_rows_loaded_median": 0,
+    "rerun_duplicates_skipped_median": 9845
+  },
+  {
+    "mode": "local",
+    "config": "full",
+    "rows": 100000,
+    "reps": 3,
+    "runtime_median_sec": 0.8429,
+    "runtime_iqr_sec": [
+      0.8425,
+      0.8652
+    ],
+    "runtime_median_ci95": [
+      0.8421,
+      0.8875
+    ],
+    "rows_loaded_median": 97467,
+    "rows_quarantined_median": 2533,
+    "rerun_rows_loaded_median": 0,
+    "rerun_duplicates_skipped_median": 98474
+  },
+  {
+    "mode": "local",
+    "config": "no_idempotency",
+    "rows": 10000,
+    "reps": 3,
+    "runtime_median_sec": 0.0812,
+    "runtime_iqr_sec": [
+      0.0809,
+      0.0836
+    ],
+    "runtime_median_ci95": [
+      0.0807,
+      0.086
+    ],
+    "rows_loaded_median": 9735,
+    "rows_quarantined_median": 265,
+    "rerun_rows_loaded_median": 9735,
+    "rerun_duplicates_skipped_median": 110
+  },
+  {
+    "mode": "local",
+    "config": "no_idempotency",
+    "rows": 100000,
+    "reps": 3,
+    "runtime_median_sec": 0.8353,
+    "runtime_iqr_sec": [
+      0.833,
+      0.8483
+    ],
+    "runtime_median_ci95": [
+      0.8307,
+      0.8613
+    ],
+    "rows_loaded_median": 97467,
+    "rows_quarantined_median": 2533,
+    "rerun_rows_loaded_median": 97467,
+    "rerun_duplicates_skipped_median": 1007
+  },
+  {
+    "mode": "local",
+    "config": "no_validation",
+    "rows": 10000,
+    "reps": 3,
+    "runtime_median_sec": 0.0655,
+    "runtime_iqr_sec": [
+      0.0652,
+      0.0657
+    ],
+    "runtime_median_ci95": [
+      0.0649,
+      0.0659
+    ],
+    "rows_loaded_median": 9768,
+    "rows_quarantined_median": 120,
+    "rerun_rows_loaded_median": 0,
+    "rerun_duplicates_skipped_median": 9880
+  },
+  {
+    "mode": "local",
+    "config": "no_validation",
+    "rows": 100000,
+    "reps": 3,
+    "runtime_median_sec": 0.6827,
+    "runtime_iqr_sec": [
+      0.6782,
+      0.7027
+    ],
+    "runtime_median_ci95": [
+      0.6736,
+      0.7227
+    ],
+    "rows_loaded_median": 97806,
+    "rows_quarantined_median": 1182,
+    "rerun_rows_loaded_median": 0,
+    "rerun_duplicates_skipped_median": 98818
+  }
+]

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+experiments/data/*.csv
+experiments/results/failure_work/
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+.env
+*.pem
+*.key

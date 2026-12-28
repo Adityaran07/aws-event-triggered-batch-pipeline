@@ -1,0 +1,107 @@
+[
+  {
+    "file": "exp_10000_1.csv",
+    "rows": 10000,
+    "rep": 1,
+    "bytes": 504695,
+    "sha256": "3438ca1c7d40580bf4a668daa3318595a08ce8892d85b004cc8657231da1e416"
+  },
+  {
+    "file": "exp_10000_2.csv",
+    "rows": 10000,
+    "rep": 2,
+    "bytes": 504695,
+    "sha256": "3438ca1c7d40580bf4a668daa3318595a08ce8892d85b004cc8657231da1e416"
+  },
+  {
+    "file": "exp_10000_3.csv",
+    "rows": 10000,
+    "rep": 3,
+    "bytes": 504695,
+    "sha256": "3438ca1c7d40580bf4a668daa3318595a08ce8892d85b004cc8657231da1e416"
+  },
+  {
+    "file": "exp_10000_4.csv",
+    "rows": 10000,
+    "rep": 4,
+    "bytes": 504695,
+    "sha256": "3438ca1c7d40580bf4a668daa3318595a08ce8892d85b004cc8657231da1e416"
+  },
+  {
+    "file": "exp_10000_5.csv",
+    "rows": 10000,
+    "rep": 5,
+    "bytes": 504695,
+    "sha256": "3438ca1c7d40580bf4a668daa3318595a08ce8892d85b004cc8657231da1e416"
+  },
+  {
+    "file": "exp_100000_1.csv",
+    "rows": 100000,
+    "rep": 1,
+    "bytes": 5046733,
+    "sha256": "90c4b529357a47ba167ab867859188b889b9b71cea1294a9aaa9a72cfb10bfce"
+  },
+  {
+    "file": "exp_100000_2.csv",
+    "rows": 100000,
+    "rep": 2,
+    "bytes": 5046733,
+    "sha256": "90c4b529357a47ba167ab867859188b889b9b71cea1294a9aaa9a72cfb10bfce"
+  },
+  {
+    "file": "exp_100000_3.csv",
+    "rows": 100000,
+    "rep": 3,
+    "bytes": 5046733,
+    "sha256": "90c4b529357a47ba167ab867859188b889b9b71cea1294a9aaa9a72cfb10bfce"
+  },
+  {
+    "file": "exp_100000_4.csv",
+    "rows": 100000,
+    "rep": 4,
+    "bytes": 5046733,
+    "sha256": "90c4b529357a47ba167ab867859188b889b9b71cea1294a9aaa9a72cfb10bfce"
+  },
+  {
+    "file": "exp_100000_5.csv",
+    "rows": 100000,
+    "rep": 5,
+    "bytes": 5046733,
+    "sha256": "90c4b529357a47ba167ab867859188b889b9b71cea1294a9aaa9a72cfb10bfce"
+  },
+  {
+    "file": "exp_500000_1.csv",
+    "rows": 500000,
+    "rep": 1,
+    "bytes": 25234244,
+    "sha256": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+  },
+  {
+    "file": "exp_500000_2.csv",
+    "rows": 500000,
+    "rep": 2,
+    "bytes": 25234244,
+    "sha256": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+  },
+  {
+    "file": "exp_500000_3.csv",
+    "rows": 500000,
+    "rep": 3,
+    "bytes": 25234244,
+    "sha256": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+  },
+  {
+    "file": "exp_500000_4.csv",
+    "rows": 500000,
+    "rep": 4,
+    "bytes": 25234244,
+    "sha256": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+  },
+  {
+    "file": "exp_500000_5.csv",
+    "rows": 500000,
+    "rep": 5,
+    "bytes": 25234244,
+    "sha256": "05b8f0679dd2c618c74403c2b5fda065be339642c2584443935bae0c9dca3e52"
+  }
+]
