@@ -1,0 +1,32 @@
+{
+  "count": 135,
+  "by_size": {
+    "unknown": {
+      "count": 135,
+      "rows_mean": 203333.33333333334,
+      "rows_min": 10000,
+      "rows_max": 500000,
+      "input_bytes_mean": 10260755,
+      "input_bytes_min": 504733,
+      "input_bytes_max": 25231226,
+      "rep_mean": 8,
+      "rep_min": 1,
+      "rep_max": 15,
+      "seed_mean": 42,
+      "seed_min": 42,
+      "seed_max": 42,
+      "validate_enabled_mean": 0.6666666666666666,
+      "validate_enabled_min": false,
+      "validate_enabled_max": true,
+      "idempotent_mean": 0.6666666666666666,
+      "idempotent_min": false,
+      "idempotent_max": true,
+      "wall_sec_mean": 3.564397037037037,
+      "wall_sec_min": 0.1846,
+      "wall_sec_max": 11.2175,
+      "throughput_rows_per_sec_mean": 104708.9,
+      "throughput_rows_per_sec_min": 74804.4,
+      "throughput_rows_per_sec_max": 132432.8
+    }
+  }
+}

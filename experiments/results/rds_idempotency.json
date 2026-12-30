@@ -1,0 +1,70 @@
+{
+  "experiment": "rds_idempotency",
+  "region": "ap-south-1",
+  "rds_instance": "pipeline-rds-exp",
+  "endpoint": "REDACTED.rds.amazonaws.com",
+  "database": "pipeline",
+  "source": "s3://pipeline-journal-aditya-2026/raw/exp_100000_1.csv",
+  "started_utc": "2026-12-28T17:30:13.752063+00:00",
+  "phases": {
+    "pk_insert_ignore_1": {
+      "seconds": 2.234,
+      "errors": [],
+      "count": 97336,
+      "distinct_ids": 97336
+    },
+    "pk_insert_ignore_2_sequential": {
+      "seconds": 1.752,
+      "errors": [],
+      "count": 97336,
+      "distinct_ids": 97336
+    },
+    "pk_insert_ignore_concurrent_2_threads": {
+      "seconds": 1.868,
+      "errors": [],
+      "count": 97336,
+      "distinct_ids": 97336
+    },
+    "nopk_insert_1": {
+      "seconds": 1.938,
+      "errors": [],
+      "count": 98350,
+      "distinct_ids": 97336
+    },
+    "nopk_insert_2_sequential": {
+      "seconds": 2.119,
+      "errors": [],
+      "count": 196700,
+      "distinct_ids": 97336
+    },
+    "nopk_insert_concurrent_2_threads": {
+      "seconds": 3.179,
+      "errors": [],
+      "count": 393400,
+      "distinct_ids": 97336
+    }
+  },
+  "mysql_version": "8.4.13",
+  "header": [
+    "event_id",
+    "timestamp",
+    "symbol",
+    "price",
+    "volume"
+  ],
+  "id_column": "event_id",
+  "total_rows": 100000,
+  "valid_rows": 98350,
+  "invalid_rows": 1650,
+  "invalid_reasons": {
+    "missing_volume": 311,
+    "missing_price": 365,
+    "bad_number_price": 516,
+    "missing_symbol": 344,
+    "negative_price": 114
+  },
+  "unique_valid_ids": 97336,
+  "duplicate_valid_id_rows": 1014,
+  "finished_utc": "2026-12-28T17:30:36.079947+00:00",
+  "conclusion": "PK+INSERT IGNORE is idempotent across sequential and concurrent reloads; no-PK plain INSERT duplicates rows on every reload."
+}

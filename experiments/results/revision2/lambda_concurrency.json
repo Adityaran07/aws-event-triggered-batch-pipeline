@@ -1,0 +1,561 @@
+{
+  "rds": {
+    "DBInstanceIdentifier": "pipeline-mysql",
+    "DBInstanceClass": "db.t4g.micro",
+    "Engine": "mysql",
+    "EngineVersion": "8.0.46-rds.20260908",
+    "DBInstanceStatus": "available",
+    "AllocatedStorage": 20,
+    "StorageType": "gp3",
+    "PubliclyAccessible": true,
+    "MultiAZ": false
+  },
+  "endpoint": "REDACTED.rds.amazonaws.com",
+  "worker": {
+    "FunctionName": "pipeline-rds-worker",
+    "Runtime": "python3.12",
+    "Handler": "lambda_handler.handler",
+    "MemorySize": 1769,
+    "Timeout": 900,
+    "State": "Active",
+    "LastUpdateStatus": "Successful"
+  },
+  "account_limit": {
+    "TotalCodeSize": 322122547200,
+    "CodeSizeUnzipped": 262144000,
+    "CodeSizeZipped": 52428800,
+    "ConcurrentExecutions": 10,
+    "UnreservedConcurrentExecutions": 10
+  },
+  "files": [
+    "raw/revision2/conc_1.csv",
+    "raw/revision2/conc_2.csv",
+    "raw/revision2/conc_3.csv",
+    "raw/revision2/conc_4.csv",
+    "raw/revision2/conc_5.csv",
+    "raw/revision2/conc_6.csv",
+    "raw/revision2/conc_7.csv",
+    "raw/revision2/conc_8.csv",
+    "raw/revision2/conc_9.csv",
+    "raw/revision2/conc_10.csv"
+  ],
+  "rows_per_file": 10000,
+  "runs": [
+    {
+      "requested_reserved": 1,
+      "actual_reserved": null,
+      "reserved_error": "An error occurred (InvalidParameterValueException) when calling the PutFunctionConcurrency operation: Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10].",
+      "client_concurrency": 1,
+      "before": 0,
+      "wall_s": 4.288,
+      "handler_s_sum": 3.818,
+      "handler_s_max": 0.635,
+      "gb_s": 6.754,
+      "est_cost_usd": 0.000115,
+      "throttles": 0,
+      "errors": [],
+      "valid": 97350,
+      "invalid": 0,
+      "inserted": 97350,
+      "rows": 97350,
+      "per_file": [
+        {
+          "key": "raw/revision2/conc_1.csv",
+          "wall": 0.695,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.6346
+          }
+        },
+        {
+          "key": "raw/revision2/conc_2.csv",
+          "wall": 0.362,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_2.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 9735,
+            "db_after": 19470,
+            "runtime_sec": 0.3143
+          }
+        },
+        {
+          "key": "raw/revision2/conc_3.csv",
+          "wall": 0.455,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_3.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 19470,
+            "db_after": 29205,
+            "runtime_sec": 0.3956
+          }
+        },
+        {
+          "key": "raw/revision2/conc_4.csv",
+          "wall": 0.375,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_4.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 29205,
+            "db_after": 38940,
+            "runtime_sec": 0.337
+          }
+        },
+        {
+          "key": "raw/revision2/conc_5.csv",
+          "wall": 0.427,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_5.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 38940,
+            "db_after": 48675,
+            "runtime_sec": 0.3827
+          }
+        },
+        {
+          "key": "raw/revision2/conc_6.csv",
+          "wall": 0.374,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_6.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 58410,
+            "runtime_sec": 0.3315
+          }
+        },
+        {
+          "key": "raw/revision2/conc_7.csv",
+          "wall": 0.365,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_7.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 58410,
+            "db_after": 68145,
+            "runtime_sec": 0.3235
+          }
+        },
+        {
+          "key": "raw/revision2/conc_8.csv",
+          "wall": 0.397,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_8.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 68145,
+            "db_after": 77880,
+            "runtime_sec": 0.3545
+          }
+        },
+        {
+          "key": "raw/revision2/conc_9.csv",
+          "wall": 0.415,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_9.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 77880,
+            "db_after": 87615,
+            "runtime_sec": 0.3737
+          }
+        },
+        {
+          "key": "raw/revision2/conc_10.csv",
+          "wall": 0.42,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_10.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 87615,
+            "db_after": 97350,
+            "runtime_sec": 0.3705
+          }
+        }
+      ],
+      "quarantined": 2650,
+      "reasons": {}
+    },
+    {
+      "requested_reserved": 2,
+      "actual_reserved": null,
+      "reserved_error": "An error occurred (InvalidParameterValueException) when calling the PutFunctionConcurrency operation: Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10].",
+      "client_concurrency": 2,
+      "before": 0,
+      "wall_s": 2.242,
+      "handler_s_sum": 4.014,
+      "handler_s_max": 0.492,
+      "gb_s": 7.101,
+      "est_cost_usd": 0.00012,
+      "throttles": 0,
+      "errors": [],
+      "valid": 97350,
+      "invalid": 0,
+      "inserted": 97350,
+      "rows": 97350,
+      "per_file": [
+        {
+          "key": "raw/revision2/conc_1.csv",
+          "wall": 0.534,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.4918
+          }
+        },
+        {
+          "key": "raw/revision2/conc_2.csv",
+          "wall": 0.539,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_2.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 19470,
+            "runtime_sec": 0.4768
+          }
+        },
+        {
+          "key": "raw/revision2/conc_3.csv",
+          "wall": 0.429,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_3.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 19470,
+            "db_after": 38940,
+            "runtime_sec": 0.3868
+          }
+        },
+        {
+          "key": "raw/revision2/conc_4.csv",
+          "wall": 0.443,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_4.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 19470,
+            "db_after": 38940,
+            "runtime_sec": 0.3962
+          }
+        },
+        {
+          "key": "raw/revision2/conc_5.csv",
+          "wall": 0.449,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_5.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 38940,
+            "db_after": 58410,
+            "runtime_sec": 0.4053
+          }
+        },
+        {
+          "key": "raw/revision2/conc_6.csv",
+          "wall": 0.416,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_6.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 38940,
+            "db_after": 58410,
+            "runtime_sec": 0.3717
+          }
+        },
+        {
+          "key": "raw/revision2/conc_7.csv",
+          "wall": 0.433,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_7.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 58410,
+            "db_after": 77880,
+            "runtime_sec": 0.3917
+          }
+        },
+        {
+          "key": "raw/revision2/conc_8.csv",
+          "wall": 0.438,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_8.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 58410,
+            "db_after": 77880,
+            "runtime_sec": 0.397
+          }
+        },
+        {
+          "key": "raw/revision2/conc_9.csv",
+          "wall": 0.387,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_9.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 77880,
+            "db_after": 87615,
+            "runtime_sec": 0.3463
+          }
+        },
+        {
+          "key": "raw/revision2/conc_10.csv",
+          "wall": 0.39,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_10.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 77880,
+            "db_after": 97350,
+            "runtime_sec": 0.3506
+          }
+        }
+      ],
+      "quarantined": 2650,
+      "reasons": {}
+    },
+    {
+      "requested_reserved": 5,
+      "actual_reserved": null,
+      "reserved_error": "An error occurred (InvalidParameterValueException) when calling the PutFunctionConcurrency operation: Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10].",
+      "client_concurrency": 5,
+      "before": 0,
+      "wall_s": 1.958,
+      "handler_s_sum": 8.514,
+      "handler_s_max": 1.041,
+      "gb_s": 15.061,
+      "est_cost_usd": 0.000253,
+      "throttles": 0,
+      "errors": [],
+      "valid": 97350,
+      "invalid": 0,
+      "inserted": 97350,
+      "rows": 97350,
+      "per_file": [
+        {
+          "key": "raw/revision2/conc_1.csv",
+          "wall": 0.864,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 19470,
+            "runtime_sec": 0.8232
+          }
+        },
+        {
+          "key": "raw/revision2/conc_2.csv",
+          "wall": 0.865,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_2.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 19470,
+            "runtime_sec": 0.8202
+          }
+        },
+        {
+          "key": "raw/revision2/conc_3.csv",
+          "wall": 1.11,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_3.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 48675,
+            "runtime_sec": 1.0412
+          }
+        },
+        {
+          "key": "raw/revision2/conc_4.csv",
+          "wall": 1.11,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_4.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 48675,
+            "runtime_sec": 1.0212
+          }
+        },
+        {
+          "key": "raw/revision2/conc_5.csv",
+          "wall": 1.097,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_5.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 48675,
+            "runtime_sec": 1.0164
+          }
+        },
+        {
+          "key": "raw/revision2/conc_6.csv",
+          "wall": 0.739,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_6.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 68145,
+            "runtime_sec": 0.6949
+          }
+        },
+        {
+          "key": "raw/revision2/conc_7.csv",
+          "wall": 0.736,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_7.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 68145,
+            "runtime_sec": 0.6984
+          }
+        },
+        {
+          "key": "raw/revision2/conc_8.csv",
+          "wall": 0.854,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_8.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 97350,
+            "runtime_sec": 0.81
+          }
+        },
+        {
+          "key": "raw/revision2/conc_9.csv",
+          "wall": 0.829,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_9.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 97350,
+            "runtime_sec": 0.7853
+          }
+        },
+        {
+          "key": "raw/revision2/conc_10.csv",
+          "wall": 0.842,
+          "status": 200,
+          "error": null,
+          "result": {
+            "key": "raw/revision2/conc_10.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 48675,
+            "db_after": 97350,
+            "runtime_sec": 0.8029
+          }
+        }
+      ],
+      "quarantined": 2650,
+      "reasons": {}
+    }
+  ]
+}

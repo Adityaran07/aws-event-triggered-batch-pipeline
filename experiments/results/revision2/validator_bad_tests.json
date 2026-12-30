@@ -1,0 +1,196 @@
+{
+  "validator": {
+    "symbol_max_len": 16,
+    "volume_max": 1000000000,
+    "zip": "code/AWS-Pipeline-Lambda-RDS-v3.zip",
+    "worker_code_sha": "Y/m+/7F4gZubRir0p1S9YagS6aj4KhUu2Av+7jHeQL4="
+  },
+  "bad_tests": [
+    {
+      "key": "rawrds3/bad_symbol.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": null,
+      "result": {
+        "key": "rawrds3/bad_symbol.csv",
+        "rows_in": 1,
+        "valid": 0,
+        "quarantined": 1,
+        "db_before": 0,
+        "db_after": 0,
+        "runtime_sec": 0.1181
+      }
+    },
+    {
+      "key": "rawrds3/bad_volume.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": null,
+      "result": {
+        "key": "rawrds3/bad_volume.csv",
+        "rows_in": 1,
+        "valid": 0,
+        "quarantined": 1,
+        "db_before": 0,
+        "db_after": 0,
+        "runtime_sec": 0.065
+      }
+    },
+    {
+      "key": "rawrds3/bad_price.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": "Unhandled",
+      "result": {
+        "errorMessage": "inf can not be used with MySQL",
+        "errorType": "ProgrammingError",
+        "requestId": "206dd95e-3a1b-4a72-95a1-76502826b1d5",
+        "stackTrace": [
+          "  File \"/var/task/lambda_handler.py\", line 16, in handler\n    cur.executemany(\"INSERT IGNORE INTO events VALUES (%s,%s,%s,%s,%s)\",rows)\n",
+          "  File \"/var/task/pymysql/cursors.py\", line 199, in executemany\n    return self._do_execute_many(\n",
+          "  File \"/var/task/pymysql/cursors.py\", line 221, in _do_execute_many\n    sql += self._mogrify(values, next(args)).encode(encoding)\n",
+          "  File \"/var/task/pymysql/cursors.py\", line 114, in _mogrify\n    args = tuple(map(escape, args))\n",
+          "  File \"/var/task/pymysql/connections.py\", line 553, in escape\n    return converters.escape_item(obj, self.encoding, mapping=mapping)\n",
+          "  File \"/var/task/pymysql/converters.py\", line 30, in escape_item\n    val = encoder(val, mapping)\n",
+          "  File \"/var/task/pymysql/converters.py\", line 63, in escape_float\n    raise ProgrammingError(f\"{s} can not be used with MySQL\")\n"
+        ]
+      }
+    },
+    {
+      "key": "rawrds3/bad_dup.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": "Unhandled",
+      "result": {
+        "errorMessage": "An error occurred (404) when calling the HeadObject operation: Not Found",
+        "errorType": "ClientError",
+        "requestId": "0e2bf602-7694-489f-b3d1-677136be57b8",
+        "stackTrace": [
+          "  File \"/var/task/lambda_handler.py\", line 6, in handler\n    p='/tmp/in.csv'; s3.download_file(b,k,p)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/inject.py\", line 223, in download_file\n    return transfer.download_file(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/transfer.py\", line 484, in download_file\n    future.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 111, in result\n    return self._coordinator.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 287, in result\n    raise self._exception\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/tasks.py\", line 272, in _main\n    self._submit(transfer_future=transfer_future, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/download.py\", line 379, in _submit\n    response = client.head_object(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 606, in _api_call\n    return self._make_api_call(operation_name, kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 1094, in _make_api_call\n    raise error_class(parsed_response, operation_name)\n"
+        ]
+      }
+    },
+    {
+      "key": "rawrds3/bad_missing.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": "Unhandled",
+      "result": {
+        "errorMessage": "An error occurred (404) when calling the HeadObject operation: Not Found",
+        "errorType": "ClientError",
+        "requestId": "50da5160-a7f2-403f-b958-13461bd96e01",
+        "stackTrace": [
+          "  File \"/var/task/lambda_handler.py\", line 6, in handler\n    p='/tmp/in.csv'; s3.download_file(b,k,p)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/inject.py\", line 223, in download_file\n    return transfer.download_file(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/transfer.py\", line 484, in download_file\n    future.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 111, in result\n    return self._coordinator.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 287, in result\n    raise self._exception\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/tasks.py\", line 272, in _main\n    self._submit(transfer_future=transfer_future, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/download.py\", line 379, in _submit\n    response = client.head_object(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 606, in _api_call\n    return self._make_api_call(operation_name, kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 1094, in _make_api_call\n    raise error_class(parsed_response, operation_name)\n"
+        ]
+      }
+    },
+    {
+      "key": "rawrds3/bad_timestamp.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": "Unhandled",
+      "result": {
+        "errorMessage": "An error occurred (404) when calling the HeadObject operation: Not Found",
+        "errorType": "ClientError",
+        "requestId": "bb318afb-afbb-4297-b871-5697be19a652",
+        "stackTrace": [
+          "  File \"/var/task/lambda_handler.py\", line 6, in handler\n    p='/tmp/in.csv'; s3.download_file(b,k,p)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/inject.py\", line 223, in download_file\n    return transfer.download_file(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/transfer.py\", line 484, in download_file\n    future.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 111, in result\n    return self._coordinator.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 287, in result\n    raise self._exception\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/tasks.py\", line 272, in _main\n    self._submit(transfer_future=transfer_future, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/download.py\", line 379, in _submit\n    response = client.head_object(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 606, in _api_call\n    return self._make_api_call(operation_name, kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 1094, in _make_api_call\n    raise error_class(parsed_response, operation_name)\n"
+        ]
+      }
+    },
+    {
+      "key": "rawrds3/bad_multi.csv",
+      "before": 0,
+      "after": 0,
+      "delta": 0,
+      "error": "Unhandled",
+      "result": {
+        "errorMessage": "An error occurred (404) when calling the HeadObject operation: Not Found",
+        "errorType": "ClientError",
+        "requestId": "1369cfea-f28d-4dbf-94e1-c87caee589ef",
+        "stackTrace": [
+          "  File \"/var/task/lambda_handler.py\", line 6, in handler\n    p='/tmp/in.csv'; s3.download_file(b,k,p)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/inject.py\", line 223, in download_file\n    return transfer.download_file(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/boto3/s3/transfer.py\", line 484, in download_file\n    future.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 111, in result\n    return self._coordinator.result()\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/futures.py\", line 287, in result\n    raise self._exception\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/tasks.py\", line 272, in _main\n    self._submit(transfer_future=transfer_future, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/s3transfer/download.py\", line 379, in _submit\n    response = client.head_object(\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 606, in _api_call\n    return self._make_api_call(operation_name, kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n",
+          "  File \"/var/lang/lib/python3.12/site-packages/botocore/client.py\", line 1094, in _make_api_call\n    raise error_class(parsed_response, operation_name)\n"
+        ]
+      }
+    },
+    {
+      "key": "rawrds3/control_bad.csv",
+      "before": 0,
+      "after": 3,
+      "delta": 3,
+      "error": null,
+      "result": {
+        "key": "rawrds3/control_bad.csv",
+        "rows_in": 3,
+        "valid": 3,
+        "quarantined": 0,
+        "db_before": 0,
+        "db_after": 3,
+        "runtime_sec": 0.1288
+      }
+    }
+  ],
+  "insert_ignore_repeat": {
+    "key": "rawrds3/control_bad.csv (repeat INSERT IGNORE)",
+    "before": 3,
+    "after": 3,
+    "delta": 0,
+    "error": null,
+    "result": {
+      "key": "rawrds3/control_bad.csv",
+      "rows_in": 3,
+      "valid": 3,
+      "quarantined": 0,
+      "db_before": 3,
+      "db_after": 3,
+      "runtime_sec": 0.0698
+    }
+  },
+  "rows_final": 3
+}

@@ -1,0 +1,274 @@
+{
+ "started": "2026-12-28T18:20:18.804926+00:00",
+ "cycles": [
+  {
+   "cycle": 1,
+   "steps": [
+    {
+     "step": "initial_pk_insert_ignore",
+     "affected": 96949,
+     "sec": 2.97,
+     "counts": {
+      "pk": 96949,
+      "nopk": 0
+     }
+    },
+    {
+     "step": "initial_nopk_plain",
+     "affected": 96949,
+     "sec": 1.88,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_pk_insert_ignore",
+     "affected": 0,
+     "sec": 2.22,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_nopk_plain",
+     "affected": 96949,
+     "sec": 1.7,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_pk_insert_ignore",
+     "affected": [
+      0,
+      0
+     ],
+     "sec": 2.59,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_nopk_plain",
+     "affected": [
+      96949,
+      96949
+     ],
+     "sec": 2.18,
+     "counts": {
+      "pk": 96949,
+      "nopk": 387796
+     }
+    }
+   ],
+   "final_counts": {
+    "pk": 96949,
+    "nopk": 387796
+   }
+  },
+  {
+   "cycle": 2,
+   "steps": [
+    {
+     "step": "initial_pk_insert_ignore",
+     "affected": 96949,
+     "sec": 2.76,
+     "counts": {
+      "pk": 96949,
+      "nopk": 0
+     }
+    },
+    {
+     "step": "initial_nopk_plain",
+     "affected": 96949,
+     "sec": 1.77,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_pk_insert_ignore",
+     "affected": 0,
+     "sec": 2.27,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_nopk_plain",
+     "affected": 96949,
+     "sec": 1.68,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_pk_insert_ignore",
+     "affected": [
+      0,
+      0
+     ],
+     "sec": 2.43,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_nopk_plain",
+     "affected": [
+      96949,
+      96949
+     ],
+     "sec": 2.07,
+     "counts": {
+      "pk": 96949,
+      "nopk": 387796
+     }
+    }
+   ],
+   "final_counts": {
+    "pk": 96949,
+    "nopk": 387796
+   }
+  },
+  {
+   "cycle": 3,
+   "steps": [
+    {
+     "step": "initial_pk_insert_ignore",
+     "affected": 96949,
+     "sec": 2.73,
+     "counts": {
+      "pk": 96949,
+      "nopk": 0
+     }
+    },
+    {
+     "step": "initial_nopk_plain",
+     "affected": 96949,
+     "sec": 2.08,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_pk_insert_ignore",
+     "affected": 0,
+     "sec": 2.26,
+     "counts": {
+      "pk": 96949,
+      "nopk": 96949
+     }
+    },
+    {
+     "step": "seq_reload_nopk_plain",
+     "affected": 96949,
+     "sec": 1.8,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_pk_insert_ignore",
+     "affected": [
+      0,
+      0
+     ],
+     "sec": 2.72,
+     "counts": {
+      "pk": 96949,
+      "nopk": 193898
+     }
+    },
+    {
+     "step": "concurrent2_nopk_plain",
+     "affected": [
+      96949,
+      96949
+     ],
+     "sec": 2.2,
+     "counts": {
+      "pk": 96949,
+      "nopk": 387796
+     }
+    }
+   ],
+   "final_counts": {
+    "pk": 96949,
+    "nopk": 387796
+   }
+  }
+ ],
+ "errors": [],
+ "rerun": 4,
+ "code_zip": "AWS-Pipeline-EC2-Code-v2.zip",
+ "raw_rows": 100000,
+ "raw_columns": [
+  "event_id",
+  "timestamp",
+  "symbol",
+  "price",
+  "volume"
+ ],
+ "attempts": [
+  {
+   "method": "validate_managed_seen",
+   "rows": 97959,
+   "reasons": {
+    "invalid_volume": 263,
+    "missing_volume": 311,
+    "missing_price": 365,
+    "invalid_price": 242,
+    "type_error": 516,
+    "missing_symbol": 344
+   }
+  },
+  {
+   "method": "validate_add_seen",
+   "rows": 96949,
+   "reasons": {
+    "invalid_volume": 263,
+    "missing_volume": 311,
+    "duplicate_event_id": 1010,
+    "missing_price": 365,
+    "invalid_price": 242,
+    "type_error": 516,
+    "missing_symbol": 344
+   }
+  },
+  {
+   "method": "validate_add_seen_all",
+   "rows": 96949,
+   "reasons": {
+    "invalid_volume": 261,
+    "missing_volume": 311,
+    "duplicate_event_id": 1019,
+    "missing_price": 365,
+    "invalid_price": 240,
+    "type_error": 511,
+    "missing_symbol": 344
+   }
+  }
+ ],
+ "method": "src.pipeline.validate_add_seen",
+ "valid_rows": 96949,
+ "columns": [
+  "event_id",
+  "timestamp",
+  "symbol",
+  "price",
+  "volume"
+ ],
+ "endpoint": "REDACTED.rds.amazonaws.com",
+ "finished": "2026-12-28T18:21:06.112420+00:00"
+}

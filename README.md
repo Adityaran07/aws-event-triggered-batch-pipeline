@@ -72,10 +72,13 @@ names to your account).
   limitations).
 - AI assistance was used for code and drafting; declared in the
   manuscript.
-- Binary files (figure PNG/PDF files and `manuscript/main.pdf`) are
+- Binary files (figure PNG/PDF files and manuscript PDFs) are
   omitted from this GitHub snapshot because the push route is
   text-only; regenerate figures with `manuscript/make_figures.py`
-  and compile `manuscript/main.tex` for the PDF.
+  / `manuscript/make_figures_v6.py` and compile
+  `manuscript/main-cluster.tex` for the current manuscript PDF.
+  Newest retained logs are in `experiments/results/revision/`
+  and `experiments/results/revision2/`.
 
 ## License
 

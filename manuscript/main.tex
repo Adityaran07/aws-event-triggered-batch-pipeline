@@ -1,103 +1,153 @@
-% TODO before submission: replace article class with Springer Nature sn-jnl
-% (one-column, option smallextended) and sn-basic.bst; confirm Arpan Wanve's
-% email (placeholder below) and institutional-email requirement of Computing.
+% Manuscript v7 (29 Dec 2026). TODO before submission: convert to Springer
+% Nature sn-jnl (one-column, smallextended) + sn-basic.bst; confirm Arpan
+% Wanve's corresponding-author work e-mail (only TODO e-mail below).
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,hyperref,xurl,array}
 \usepackage[numbers,square]{natbib}
+\emergencystretch=3em
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
-\title{Cost, Latency and Reliability Trade-offs in Event-Driven and Batch
-Cloud Data Pipelines: A Data-Quality-Aware Reference Implementation on AWS}
+\title{Cost, Latency and Reliability Trade-offs in Event-Triggered and
+Self-Terminating Batch Cloud Data Pipelines, with Modelled Scheduled-Batch
+Cost Scenarios: A Data-Quality-Aware Reference Implementation on AWS}
 \author{Arpan Wanve\thanks{Corresponding author. Revor, Nagpur, India.
-E-mail: arpanwanwe02@gmail.com (TODO: confirm).} \and
+E-mail: TODO (confirm work e-mail before submission).} \and
 Aditya Rangari\thanks{IIIT Bhopal, India. E-mail: adityarangari007@gmail.com.}}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Small teams adopting cloud data pipelines must choose between event-driven
-serverless execution and always-on batch servers, yet published comparisons
-rarely measure data-quality handling and duplicate safety together with cost.
-We implement one data-quality-aware pipeline core---row-level validation with
-quarantine reason codes, idempotent loading keyed by event identifier, and a
-run audit trail---and execute the identical code in three modes: local batch,
-Amazon EC2 batch (t3.micro), and event-driven AWS Lambda (512~MB) triggered
-by Amazon S3 uploads in the Mumbai (ap-south-1) region. Using seeded
-synthetic stock-event files of 10,000, 100,000 and 500,000 rows with
-controlled null, duplicate and type-error injection (five repetitions per
-configuration), we measure runtime, validation and idempotency overhead,
-quarantine and rerun behaviour, and list-price cost. Lambda was
-2.8--3.5$\times$ slower than EC2 (median 16.69~s vs.\ 4.81~s at 500,000
-rows), validation added roughly 21--41\% runtime, and idempotency cost was
-negligible while preventing all duplicate loads on rerun. A dated
-ap-south-1 pricing model places the Lambda/always-on-EC2 break-even at about
-53,000 runs per month for 500,000-row files. Event-driven execution is
-therefore a cost and operations choice, not a latency one, at this scale.
+We measure event-triggered and self-terminating batch cloud file ingestion
+and local execution; scheduled batch is only a modelled cost scenario. One
+data-quality-aware pipeline core---row-level validation with quarantine
+reason codes, primary-key idempotent loading, and a run audit---runs
+identically locally, on Amazon EC2 (t3.micro), and as event-triggered batch
+(not row streaming) on AWS Lambda in Mumbai (ap-south-1). With seeded
+synthetic 10,000--500,000-row files and controlled faults, Lambda memory is
+decisive: median runtime at 500,000 rows falls from 15.42~s at 512~MB to
+4.50~s at 1769~MB ($n=15$), the cost--latency sweet spot, comparable to
+self-terminating EC2 (4.88~s). Validation adds 14.6--18.3\% locally and
+27.6--28.4\% on EC2 at 100,000--500,000 rows; its incremental benefit is
+excluding 0.84\% of input rows that load-time checks and the primary key
+would not catch. Idempotent loading costs 6.0--9.6\% on first run and
+prevents duplication on rerun, redelivery and partial-commit recovery. In
+integrated Lambda-to-RDS tests (1769~MB, VPC, MySQL 8.4.13), concurrent
+redelivery after a committed load (5/10/25 copies, up to 10 concurrent) and
+empty-table concurrent first delivery (three cycles, truncate verified at
+0, 10 parallel copies each) both ended at exactly 96,949 keyed rows with no
+duplicates; the latter had zero errors/throttles but severe contention
+(handler durations 22.0--68.2~s, mean 45.1~s, versus about 2.5~s
+sequentially): correctness held, throughput did not. Under official
+ap-south-1 list prices, Lambda compute (SQLite sink) breaks even against
+always-on EC2 at 59,074 500,000-row runs/month, but against modelled
+scheduled EC2 (1~h/day) at 2,428 runs/month; its advantage is zero idle
+cost and event-triggered freshness, not an unconditional cost win.
 \end{abstract}
+
 \noindent\textbf{Keywords:} cloud data pipelines; serverless computing;
 AWS Lambda; data quality; idempotency; cost modelling
 
 \section{Introduction}
-Data ingestion is now a routine part of small software teams' work: files or
-event batches arrive from partners, devices or internal systems and must be
-validated, cleaned and loaded before they can be queried. Cloud platforms
-offer two natural execution models for this task. In the \emph{event-driven}
-model, object storage emits an event per uploaded file and a serverless
-function processes it on demand. In the \emph{batch} model, a virtual machine
-runs the same transformation on a schedule or continuously. The models differ
-in latency, cost structure and operational burden, and the right choice
-depends on arrival rate and file size rather than on fashion.
+File ingestion is routine work for small software teams: complete files arrive
+from partners, devices or internal systems and must be validated, cleaned and
+loaded before they can be queried. Two execution models dominate. In
+\emph{event-triggered batch}, object storage emits an event per uploaded file
+and a serverless function processes that complete file on demand. In
+\emph{scheduled batch}, a virtual machine runs the same transformation
+periodically, or stays always on; a third measured variant,
+\emph{self-terminating batch}, launches a virtual machine per job and
+terminates it afterwards. In this paper scheduled batch is a modelled cost
+scenario only---no scheduler was run---whereas event-triggered Lambda,
+self-terminating EC2 and local execution were measured. Neither is continuous streaming: rows are
+not processed as they are produced, and freshness is bounded by file arrival
+plus processing time. The models differ in latency, cost structure and
+operational burden, and the right choice depends on arrival rate, file size
+and function configuration rather than fashion.
 
-The research literature measures parts of this decision well. Serverless
-benchmarking methodology and cost--performance modelling are mature
-\cite{r4,r5,r6}; empirical studies compare Lambda with virtual machines for
-web and microservice workloads \cite{r3,r16} and, more recently, for
-large-scale data processing \cite{r2}. Event-driven ETL on AWS has been
+The literature measures parts of this decision well. Serverless benchmarking
+and cost--performance modelling are mature \cite{r4,r5,r6}; empirical studies
+compare Lambda with virtual machines for web workloads \cite{r3,r16} and
+large-scale data processing \cite{r2}; event-driven ETL on AWS has been
 evaluated directly \cite{r1}. Separately, data-quality validation for
-ingestion pipelines \cite{r26,r36,r37} and exactly-once execution on
-retry-prone platforms \cite{r38,r39} are active research areas. What is
-missing, to our knowledge, is a single reproducible study at small-team scale
-that holds the transformation code constant across local, batch-server and
-event-driven execution while measuring three things jointly: (i) runtime,
-(ii) the cost of correctness mechanisms---validation with quarantine and
-idempotent loading---and (iii) monetary cost per unit of input under dated,
-region-specific list prices.
+ingestion \cite{r26,r36,r37} and exactly-once execution on retry-prone
+platforms \cite{r38,r39} are active areas. Missing, to our knowledge, is a
+single reproducible small-team-scale study holding transformation code
+constant across local, self-terminating EC2 batch and event-triggered
+execution (with scheduled batch modelled for cost) while
+jointly measuring (i) latency, including Lambda memory scaling, (ii) the
+runtime cost and incremental correctness benefit of validation/quarantine and
+idempotent loading, (iii) failure and redelivery behaviour against local and
+shared persistent stores, and (iv) monetary cost under dated regional list
+prices with like-for-like operating scenarios.
 
-This paper provides that study. We built a reference pipeline that reads CSV
-event files, validates every row, quarantines invalid rows with explicit
-reason codes, loads valid rows idempotently, and records a run audit entry
-including the input file hash. The identical Python core runs locally, on an
-Amazon EC2 t3.micro instance, and as an AWS Lambda function triggered by
-Amazon S3 object-creation events. Because the code is constant, differences in
-the measurements are attributable to the execution model and its resource
-allocation, not to reimplementation.
+We built a reference pipeline that validates every row, quarantines invalid
+rows with reason codes, loads valid rows idempotently, and records an audit
+entry with the input hash. The identical Python core runs locally, on EC2
+t3.micro, and as Lambda triggered by Amazon S3 object-creation events. We
+also exercise the integrated Lambda-to-RDS path, fed by full pipeline
+validation, under sequential delivery and concurrent redelivery after a
+committed load, in addition
+to three controlled shared-store cycles.
 
-Our research questions are:
 \begin{itemize}
 \item[RQ1] How do runtime and throughput compare across local, EC2 batch and
-Lambda event-driven execution for file sizes typical of small teams
-(10,000--500,000 rows, 0.50--25.23~MB)?
-\item[RQ2] What runtime overhead do row-level validation/quarantine and
-idempotent loading add, and what correctness do they buy (bad rows admitted,
-duplicate rows on rerun)?
-\item[RQ3] At what monthly run volume does event-driven Lambda compute stop
-being cheaper than an always-on batch instance, under dated ap-south-1 list
-prices?
+Lambda event-triggered batch for 10,000--500,000-row files, and how does
+Lambda memory (512--3008~MB) change the answer?
+\item[RQ2] What overhead do validation/quarantine and idempotent loading add,
+what incremental correctness do they buy, and how do they behave under crash,
+partial commit, truncation, schema drift and redelivery?
+\item[RQ3] Under dated ap-south-1 list prices, when is Lambda compute cheaper
+than always-on and self-terminating EC2 and modelled scheduled EC2, once
+S3/EBS terms are
+stated rather than silently excluded?
 \end{itemize}
 
-The headline answers are unfashionable but useful. At 512~MB, Lambda was
-2.8$\times$, 3.1$\times$ and 3.5$\times$ slower than a t3.micro at the three
-sizes. Validation cost roughly a fifth to two-fifths more runtime and, in
-return, kept hundreds to thousands of invalid rows per file out of the
-database. Idempotency was effectively free in runtime and turned a full
-duplicate reload into zero loaded rows. Cost, however, strongly favours
-Lambda at small-team volumes: break-even against an always-on t3.micro
-(\$8.176/month instance cost) occurs only at tens of thousands of runs per
-month. The contribution is thus an evidence base and a reproducible reference
-implementation for a common architectural decision, with its limits stated
-plainly: synthetic data, one Lambda memory configuration, and a SQLite sink
-in the Lambda block.
+
+\subsection*{Research contributions}
+Unlike prior studies that primarily evaluate serverless ETL performance,
+architectural scalability, or individual data-quality mechanisms, this study
+presents an integrated experimental evaluation of execution performance,
+data-quality protection, idempotent persistence, and infrastructure economics
+within a small-team-scale cloud batch ingestion pipeline. Its contributions
+are fourfold:
+\begin{enumerate}
+\item \textbf{Controlled execution-model evaluation:} a common Python
+pipeline core evaluated across local execution, self-terminating EC2, and
+event-triggered Lambda, including Lambda memory allocation and its
+cost--latency implications (scheduled batch is modelled for cost only).
+\item \textbf{Quantification of data-quality overhead:} the incremental
+correctness benefit and runtime overhead of row-level validation/quarantine
+measured by ablation, distinguishing semantic errors validation catches from
+errors already rejected at load or by the primary key.
+\item \textbf{Persistent-store idempotency evaluation:} runtime cost and
+duplicate-prevention behaviour of primary-key idempotent loading under reruns,
+partial-commit recovery, redelivery, and sequential delivery plus concurrent
+redelivery after a committed load through integrated Lambda-to-RDS loading against a shared relational
+database. This is duplicate suppression for keyed
+rows, not general exactly-once execution or exactly-once external side
+effects.
+\item \textbf{Workload-dependent economic analysis:} dated regional list
+prices used to estimate cost and break-even conditions across Lambda,
+always-on EC2, self-terminating EC2, and modelled scheduled EC2, with
+measured and modelled terms labelled separately.
+\end{enumerate}
+Together these provide an experimentally grounded decision framework for
+selecting a cloud execution model while accounting for performance, data
+correctness, duplicate protection, and operating cost. No claim is made to
+have invented validation, idempotency, or serverless ETL.
+
+The headline result revises the naive ``serverless is slower'' reading.
+At 512~MB Lambda is about $3\times$ slower than EC2; at 1769~MB it is comparable to
+EC2, and 3008~MB buys almost nothing further. Validation is a real runtime
+premium for a precisely bounded benefit: most bad rows are already stopped by
+load-time parsing or the primary key, so validation's incremental catch is
+0.84\% of input, not the full $\approx$3\% quarantine rate. Idempotency is
+not free---6.0--9.6\% on first run---but without a primary key every rerun
+truly duplicates the table. Cost favours Lambda strongly only against an
+always-on server; against modelled scheduled EC2 the margin collapses,
+leaving zero
+idle cost and freshness as the honest advantages.
 
 \section{Related Work}
 \subsection{Serverless performance and cost}
@@ -122,10 +172,20 @@ mechanisms switched on and off, rather than large-scale analytics or request
 serving.
 
 Closest to our setting, Pogiatzis and Samakovitis evaluate an event-driven
-serverless ETL pipeline on AWS for performance, delivery reliability, payload
-limits and cost \cite{r1}. We extend that line with a same-code EC2 and local
-baseline, row-level quarantine, idempotent-load ablation, and a dated
-regional price model with explicit break-even volumes.
+serverless ETL pipeline on AWS (SQS/SNS/Lambda/DynamoDB) for performance,
+delivery reliability, payload limits and cost, including Lambda memory
+configurations \cite{r1}; we do not claim to be first to benchmark AWS
+event-driven ETL or Lambda memory/cost. Their DynamoDB-based deduplication
+capability must be distinguished from our mechanism: database-level duplicate
+suppression (a store rejecting a second write of the same key, DynamoDB there,
+relational primary key here), application-level idempotency (the loader being
+safe to re-run), exactly-once processing, and exactly-once external side
+effects are not interchangeable \cite{r38,r39}. We demonstrate only the first
+two for keyed row loading into a relational sink; we do not establish general
+exactly-once execution. We extend that line with a same-code EC2 and local
+baseline, row-level quarantine and incremental-validation ablation,
+idempotent-load cost ablation, shared-relational-store concurrent-delivery
+tests, and a dated regional price model with explicit break-even volumes.
 
 \subsection{Batch, streaming and lakehouse architectures}
 Stream processing systems have evolved toward exactly-once stateful
@@ -173,8 +233,9 @@ fault-tolerance techniques are surveyed in \cite{r42}. Lambda asynchronous
 invocation additionally supports on-failure destinations for retaining failed
 events \cite{r45}. For the narrower case of keyed row loading, an
 insert-or-ignore on a primary key provides the needed guarantee, and we
-measure its cost and its rerun behaviour directly, including an accidental
-warm-container duplicate-suppression observation on AWS (Section~5.3).
+measure its cost and rerun behaviour directly, including repeated
+persistent-store tests on Amazon RDS fed by full validation and an
+incidental warm-container observation (Sections~5.4--5.5).
 
 \begin{table}[t]
 \centering\small
@@ -184,7 +245,7 @@ warm-container duplicate-suppression observation on AWS (Section~5.3).
 \toprule
 Work & Approach & Quarantine & Idempotency & Cost model & Limitation vs.\ this paper\\
 \midrule
-Pogiatzis \& Samakovitis \cite{r1} & Event-driven serverless ETL on AWS & No & Reliability discussed & Yes & No EC2/local baseline or ablations\\
+Pogiatzis \& Samakovitis \cite{r1} & Event-driven serverless ETL on AWS & No & DynamoDB dedup discussed & Yes & No EC2/local baseline or ablations\\
 Bodner et al.\ \cite{r2} & Serverless infra benchmarks, large-scale & No & No & Break-even & Large scale; no quality semantics\\
 Allen et al.\ \cite{r3} & EC2 vs Lambda microservices & No & No & Yes & Request serving, not ETL\\
 Pfandzelter et al.\ \cite{r7} & Streaming vs functions & No & No & Yes & Cost only\\
@@ -194,7 +255,7 @@ TFDV \cite{r36} & Schema-based ML validation & Yes & No & No & ML data; no inges
 Redyuk et al.\ \cite{r26} & Adaptive ingestion validation & Yes & No & No & Validation only\\
 Sreekanti et al.\ \cite{r39} & Serverless fault-tolerance shim & No & Yes & Partial & General apps, not ETL\\
 Kallas et al.\ \cite{r38} & Correct serverless execution & No & Yes & No & Programming model\\
-\textbf{This paper} & Lambda vs EC2 vs local, same core & Yes & Yes & Dated regional & Small scale; synthetic; SQLite sink\\
+\textbf{This paper} & Lambda vs EC2 vs local, same core & Yes & Yes & Dated regional & Small scale; synthetic data\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -203,336 +264,672 @@ Kallas et al.\ \cite{r38} & Correct serverless execution & No & Yes & No & Progr
 \subsection{Pipeline core}
 The reference implementation processes CSV files with columns
 \texttt{event\_id}, \texttt{timestamp}, \texttt{symbol}, \texttt{price} and
-\texttt{volume}. For each row it applies, in order: presence checks for all
-required fields; duplicate \texttt{event\_id} detection within the file;
-type parsing of price and volume; and range checks (price $>0$, volume
-$\ge0$). A failing row is written to a quarantine CSV with one of the reason
-codes \texttt{missing\_<column>}, \texttt{duplicate\_event\_id},
+\texttt{volume}. For each row it applies presence checks, in-file duplicate
+\texttt{event\_id} detection, type parsing, and range checks (price $>0$,
+volume $\ge0$). Failures go to a quarantine CSV with reason codes
+\texttt{missing\_<column>}, \texttt{duplicate\_event\_id},
 \texttt{type\_error}, \texttt{invalid\_price} or \texttt{invalid\_volume};
-validation never silently drops data. Valid rows are loaded into an
-\texttt{events} table whose primary key is \texttt{event\_id}. With
-idempotency enabled the load uses insert-or-ignore semantics, so a row
-already present from an earlier run is counted as a skipped duplicate rather
-than inserted again; with idempotency disabled it uses insert-or-replace,
-modelling a naive reload. Each run appends an audit record containing the
-input file name, its SHA-256 hash, rows in/loaded/quarantined, duplicates
-skipped, runtime and start time, making every reported number traceable to a
-specific input.
+validation never silently drops data. Valid rows load into an
+\texttt{events} table keyed by \texttt{event\_id}. With idempotency enabled,
+insert-or-ignore counts an already-present row as a skipped duplicate. With
+idempotency disabled, the loader uses plain \texttt{INSERT} into an
+\texttt{events\_nopk} table with no primary key or unique index, so a rerun
+creates true duplicate rows---the correct naive baseline. Each run appends an
+audit record (file name, SHA-256, rows in/loaded/quarantined, duplicates
+skipped, quarantine counts by reason, table rows after load, runtime), so
+every number traces to a specific input and raw log.
 
-Two ablation switches support RQ2. Disabling validation skips the rule checks;
-rows that then fail type parsing at load time are still quarantined with
-reason \texttt{load\_type\_error}, so the no-validation configuration admits
-semantically invalid but parseable rows (missing symbols, non-positive
-prices, in-file duplicates) while remaining unable to load unparseable ones.
-Disabling idempotency changes only the insert verb. Eleven automated tests
-cover quarantine reasons, idempotent rerun, reload behaviour, schema drift
-(missing column), partial/corrupt files, and the analysis utilities.
+Two ablations support RQ2. Disabling validation skips rule checks; rows that
+then fail type parsing at load are still quarantined
+(\texttt{load\_type\_error}), and the primary key still blocks duplicate
+identifiers. The no-validation configuration therefore admits only
+semantically invalid but parseable, non-duplicate rows (missing symbol,
+non-positive price, negative volume), which is exactly the incremental
+benefit validation must be credited with. Fourteen automated tests cover
+quarantine reasons including semantic faults, idempotent rerun, true
+duplication without a key, schema drift, partial/corrupt files, failure
+recovery, statistics and the cost model.
 
-\subsection{Execution modes}
-\textbf{Local batch} runs the core directly on a workstation-class machine
-and serves as a hardware-uncontrolled reference point. \textbf{EC2 batch}
-runs the identical experiment runner on a t3.micro instance (2~vCPU burstable,
-1~GiB memory) in ap-south-1; the instance was launched per experiment block,
-uploaded its result files to S3, and terminated itself. \textbf{Lambda
-event-driven} deploys the core behind an S3 adapter: an object-creation event
-for keys under \texttt{raw/} ending in \texttt{.csv} invokes the function
-(Python~3.12, x86\_64, 512~MB memory, 120~s timeout), which downloads the
-file, runs the core against a SQLite database in the function's ephemeral
-storage, and writes the quarantine CSV and a JSON statistics file back to S3
-under \texttt{processed/}. The SQLite sink is a deliberate simplification and
-a stated limitation: it isolates transformation cost from network database
-latency, at the price of not measuring a managed relational sink such as RDS.
-A MySQL loader with the same validation and insert-or-ignore semantics exists
-in the codebase but was not part of the measured blocks.
+\subsection{Execution modes and terminology}
+\textbf{Local batch} runs the core on a shared VM (AMD EPYC 9D25, 4 vCPUs,
+7.8~GiB, Ubuntu 24.04.5, Python 3.12.3) as an uncontrolled reference.
+\textbf{EC2 batch} runs the identical runner on a t3.micro (2 burstable vCPU,
+1~GiB, Amazon Linux 2023, Python 3.9.25) in ap-south-1; the instance launched
+per block, uploaded results to S3, and terminated itself. \textbf{Lambda
+event-triggered batch} deploys the core behind an S3 adapter: an
+object-creation event for \texttt{raw/*.csv} invokes the function (Python
+3.12, x86\_64, 120~s timeout), which downloads the complete file, runs the
+core against SQLite in ephemeral storage, and writes quarantine and JSON
+statistics to \texttt{processed/}. Because a complete file is processed after
+upload, this is event-triggered batch file ingestion, distinct from both
+scheduled batch and continuous row streaming; end-to-end freshness (upload
+plus trigger plus processing) was not measured and is not claimed.
 
-One design detail matters for interpreting the Lambda results. Lambda may
-reuse a warm execution environment, including its ephemeral filesystem,
-across invocations. Our first Lambda block exposed exactly this: the SQLite
-file persisted between repetitions, so repeat runs correctly loaded zero new
-rows. The measured clean-load block therefore deletes any stale database and
-quarantine file at the start of each invocation. Cross-invocation idempotency
-in production requires a persistent store; the accidental observation is
-reported separately as duplicate-suppression evidence (Section~5.3) and is
-not pooled with clean-load timings.
+Ephemeral storage needs care. Lambda may reuse a warm execution environment,
+including its filesystem, across invocations. An early block exposed this:
+the SQLite file persisted, so repeat runs loaded zero new rows. That is an
+incidental rerun observation only. Warm-container reuse is neither durable
+nor shared, a fresh environment may have no database, and concurrent
+environments cannot coordinate through \texttt{/tmp}; it is not evidence of
+reliable at-least-once redelivery handling. The measured handler therefore
+deletes stale database/quarantine files per invocation, and cross-invocation
+duplicate safety is tested separately against a shared persistent store
+(Section~5.4).
 
 \subsection{Workload}
-Inputs are synthetic stock events generated by a seeded generator (seed~42):
-eight symbols, prices uniform in [50, 3500], volumes in [1, 100000], one event
-per second from a fixed base time. Controlled faults are injected at known
-rates: 1\% of rows have a blanked field, a further 0.5\% have an unparseable
-price, and 1\% of written rows are duplicates of earlier rows. Sizes are
-10,000, 100,000 and 500,000 rows (0.50, 5.05 and 25.23~MB). Synthetic data
-gives exact ground truth for quarantine counts and identical inputs across
-modes; it does not reproduce the skew, width or compressibility of production
-feeds, which bounds external validity (Section~7).
+Inputs are seeded synthetic stock events (seed~42; eight symbols; prices
+uniform in [50,3500]; volumes in [1,100000]). Faults are injected at known
+rates: 1\% blanked field, 0.5\% unparseable price, 1\% duplicate rows, plus
+semantic faults---0.25\% non-positive price and 0.25\% negative volume.
+Blanked fields are drawn only from symbol, price and volume: missing
+\texttt{event\_id} and missing \texttt{timestamp} are implemented as
+presence checks but were not injected, so those two reason codes are not
+shown as tested by this workload. Sizes are 10,000, 100,000 and 500,000
+rows (0.50, 5.05 and 25.23~MB). Synthetic data gives exact ground truth and
+identical inputs across modes; it does not reproduce production skew, width
+or error mix (Section~7).
 
 \section{Experimental Setup}
-All AWS resources were in the Asia Pacific (Mumbai), ap-south-1, region and
-were run in December~2026 on a free-plan account; monetary results are
-computed from published list prices, not from credit consumption. Each
-configuration was repeated five times. Local and EC2 blocks ran the full
-matrix of three sizes $\times$ three configurations (full, no validation, no
-idempotency), each repetition including a second run of the same file against
-the same database to observe rerun behaviour. Lambda files were uploaded
-sequentially, waiting for each run's statistics object before uploading the
-next, so invocations did not overlap (maximum observed concurrency was one;
-zero errors and zero throttles across the smoke test and both blocks). We
-report medians with interquartile ranges; runtime is the pipeline's own
-measured processing time for the clean first run, excluding data generation.
-Quarantine and loaded counts were identical in every repetition and across
-modes, as expected for deterministic code on identical inputs, which serves
-as a correctness cross-check.
+All AWS resources were in ap-south-1 (Mumbai), run in December~2026;
+monetary results use published list prices, not credit consumption. Local
+and EC2 each ran 15 repetitions of three sizes $\times$ three configurations
+(full, no validation, no idempotency), every repetition including a rerun of
+the same file against the same database (135 records per mode). Lambda ran a
+memory sweep in two sequential blocks on the same v2 files: (i) a balanced
+memory sweep---512, 1024, 1769 and 3008~MB $\times$ 100,000/500,000 rows
+$\times$ 5 repetitions per cell, full configuration; and (ii) a later repeat
+block at the identified sweet spot---1769~MB $\times$ 15 repetitions per size
+(three rounds of five) plus one extra 512~MB round ($n=5$). The repeat block
+is the primary source for 1769~MB headline medians; the balanced sweep is
+primary for comparing memory sizes like-for-like. The two blocks are not
+pooled, because they ran at different times and placement variation is
+visible (1769~MB sweep medians 0.904/4.625~s, $n=5$, versus repeat-block
+medians 0.870/4.504~s, $n=15$; extra 512~MB round 3.201/16.222~s versus sweep
+2.938/15.422~s). All Lambda invocations were sequential (maximum concurrency
+one, zero errors/throttles), waiting for each statistics object before the
+next upload; that benchmark therefore does not characterise concurrency or
+throttling, which are tested separately in the integrated Lambda-to-RDS
+experiment below, and production-scale distributed reliability is not
+claimed. We report medians with IQRs, means/SDs where relevant, and
+two-sided Mann--Whitney U tests with Holm correction and Cliff's delta for
+ablation comparisons. Rep index is not a pairing unit (identical seed-42
+dataset, sequential shared-VM runs), so Wilcoxon signed-rank would be
+inappropriate; it would require fresh-seed paired draws. Loaded/quarantined
+counts were identical in every repetition, a deterministic correctness
+cross-check. Runtime is pipeline processing time for the clean first run,
+excluding data generation; rerun times are reported separately.
 
-For cost (RQ3) we use ap-south-1 list prices accessed 28~December~2026:
-Lambda \$0.20 per million requests and \$0.0000166667 per GB-second (x86,
-first tier) \cite{r43}; EC2 t3.micro \$0.0112 per hour. Billed Lambda duration
-was not recorded per run. We therefore state an explicit assumption: billed
-seconds $=$ median pipeline runtime $+$ 1.65~s, where 1.65~s is the single
-smoke-test observation of billed duration (4.97~s) minus pipeline runtime
-(3.3227~s), covering download, upload and runtime overhead. Sensitivity to
-this assumption is reported with the results. Free-tier allowances (Lambda
-1M requests and 400,000~GB-s per month) are excluded for a like-for-like
-list-price comparison, as are S3 storage/requests, EBS volumes, data transfer
-and T3 Unlimited CPU-credit charges; each exclusion is revisited in
-Section~7.
+Failure/recovery scenarios (local SQLite, 100,000 rows) separate processing
+failure, partial commit, event redelivery, duplicate prevention and
+fresh-environment recovery. The persistent-store test used Amazon RDS MySQL
+8.4.13 on db.t4g.micro in ap-south-1 with the v2 100,000-row file
+\texttt{exp\_100000\_1.csv}. Full pipeline validation first produced the
+96,949 valid rows (3,051 quarantined, identical reason counts to the other
+modes); those rows were then loaded in three identical cycles, each cycle
+comprising initial load, sequential reload and two-thread concurrent
+duplicate delivery into keyed (\texttt{INSERT IGNORE}) and unkeyed (plain
+\texttt{INSERT}) tables, with tables reset between cycles. This separates
+database correctness from validation: validation determines the 96,949-row
+input once, the store's key determines duplicate behaviour thereafter. An
+earlier single loader-level run with its own valid-row filter is retained in
+the logs and summarised in Section~5.4 for provenance.
+
+The integrated Lambda-to-RDS experiment used a 1769~MB Lambda function in a
+VPC, with an S3 gateway endpoint, writing through full pipeline validation to
+the keyed table in Amazon RDS MySQL 8.4.13 on db.t4g.micro. The same
+100,000-row v2 file was delivered first sequentially twice, committing
+96,949 rows, and then as batches of 5, 10 and 25 copies (42 successful
+invocations in total). The concurrent batches therefore test redelivery
+after a committed load, not concurrent first delivery into an empty table;
+the table was not reset between batches. For each invocation we recorded valid/quarantined counts, database
+row count after loading, and handler runtime; batch wall time, maximum
+concurrency, throttles and errors were recorded from AWS monitoring. The
+account concurrency limit was 10, so at most 10 copies ran concurrently:
+the 25 copies did not run simultaneously, and that batch necessarily
+exercised throttling and asynchronous retry. A pre-fix handler syntax error occurred
+during setup; those failed setup attempts are excluded from all reported
+counts and timings and retained only as provenance. All results below are
+post-fix.
+
+A second integrated test addressed concurrent first delivery into an empty
+table, which the redelivery batches above cannot show. In each of three
+cycles the keyed table was truncated and verified at 0 rows, then 10 copies
+of the same 100,000-row file were delivered in parallel (30 invocations
+total). Batch wall time, per-invocation database counts before/after,
+handler duration, errors, throttles and maximum concurrency were recorded.
+
+For cost (RQ3) we use ap-south-1 list prices accessed 28~December~2026 and
+re-verified against the official AWS Price List API files for ap-south-1,
+with no differences from the values used: Lambda \$0.20/million requests and
+\$0.0000166667/GB-second \cite{r43}; EC2 t3.micro \$0.0112/hour, per-second
+billing with 60~s minimum \cite{r47}; S3 Standard \$0.025/GB-month, PUT
+\$0.005/1000, GET \$0.0004/1000 \cite{r48}; EBS gp3 \$0.0912/GB-month
+\cite{r49}; RDS db.t4g.micro \$0.021/hour \cite{r50}; public IPv4 \$0.005/address-hour \cite{r51} (headline EC2
+scenarios assume no public IPv4 address, e.g.\ a private subnet with an S3
+gateway endpoint; a sensitivity including public IPv4 is given in
+Section~5.7). The RDS test instances ran under an hour each and were
+deleted; RDS instance/storage cost is excluded from the per-run comparison
+except where explicitly stated. Per-invocation CloudWatch REPORT lines for the repeat
+rounds give billed duration directly at 1769~MB: warm billed duration about
+1,050~ms (100,000 rows) and about 4,800~ms (500,000 rows), cold-start init
+111~ms at 100,000 rows, maximum memory used 378~MB; the extra 512~MB round
+showed cold init 107~ms. Per-size Lambda cost therefore uses these measured
+warm billed durations at 1769~MB rather than an inferred allowance; sweep
+cells at other memories retain the earlier 0.30~s allowance and are labelled
+estimates. Scheduled EC2 (1~h/day) is a modelled scenario from these prices,
+not a measured scheduler experiment. All figures are
+compute/request/storage list-price estimates, not complete deployment cost:
+excluded are transfer out, CloudWatch logs, CPU-credit charges beyond
+baseline, operational labour, tax and free-tier credits, each stated where it
+matters.
 
 \section{Results}
+\subsection{Lambda memory scaling (RQ1)}
+Table~\ref{tab:sweep} and Figure~\ref{fig:sweep} show the balanced sweep
+($n=5$ per cell) for memory comparison, with the later 1769~MB repeat block
+($n=15$ per size) as the primary headline estimate; the two are labelled
+separately and never pooled. Runtime roughly halves from 512 to
+1024~MB and again to 1769~MB, then flattens: 3008~MB improves balanced-sweep median
+runtime by only 2.9\% (100,000 rows) and 2.7\%
+(500,000 rows) over the 1769~MB sweep medians (0.904/4.625~s) while costing about 66\% more
+per run, because Lambda CPU scales with memory and this workload stops being
+CPU-starved near one vCPU (1769~MB). The primary repeat-block 1769~MB medians ($n=15$) are 0.870~s
+(mean 0.871, SD 0.013, IQR [0.863,0.875], bootstrap 95\% CI [0.863,0.877])
+at 100,000 rows and 4.504~s (mean 4.528, SD 0.129, IQR [4.413,4.616], CI
+[4.404,4.623]) at 500,000 rows. An extra 512~MB round gave medians
+3.201/16.222~s ($n=5$), consistent with the sweep cell (2.938/15.422~s) given
+placement variation. Per-invocation REPORT lines separate cold from warm:
+warm billed duration about 1,050/4,800~ms at 1769~MB, cold init 111~ms
+(100,000 rows; 107~ms in the 512~MB round), maximum memory used 378~MB, so
+the 1769~MB allocation buys CPU, not needed memory. Estimated compute cost
+per 500,000-row run is \$0.000131 (512~MB), \$0.000137 (1024~MB),
+\$0.000138 (1769~MB, measured billed duration) and \$0.000235 (3008~MB):
+moving from 512 to 1769~MB buys a $3.3\times$ latency improvement for about
+8\% more compute cost (balanced-sweep cells at 500,000 rows). Throughput at 1769~MB is about 115,000 rows/s
+(100,000 rows) and 111,000 rows/s (500,000 rows). Clean loads were identical
+at every memory size and repetition (96,949 loaded, 3,051 quarantined at
+100,000 rows; 484,956 loaded, 15,044 quarantined at 500,000 rows).
+
+\begin{table}[t]\centering\small
+\caption{Lambda memory: balanced sweep ($n=5$ per cell, median [range]
+runtime seconds) for like-for-like memory comparison, plus the later
+1769~MB repeat block ($n=15$, median [IQR], primary headline estimate; not
+pooled with the sweep). Compute cost/run: repeat block from measured warm
+billed duration; sweep cells median $+$ 0.30~s allowance, estimates.}
+\label{tab:sweep}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rrrrrr@{}}\toprule
+Memory & 100k runtime & 500k runtime & 100k cost/run & 500k cost/run & 500k rows/s\\\midrule
+512 MB & 2.938 [2.926,3.131] & 15.422 [15.054,15.498] & \$0.000027 & \$0.000131 & 32,400\\
+1024 MB & 1.544 [1.516,1.591] & 7.910 [7.858,8.119] & \$0.000031 & \$0.000137 & 63,200\\
+1769 MB (sweep) & 0.904 [0.901,0.926] & 4.625 [4.572,4.865] & \$0.000035 & \$0.000142 & 108,100\\
+3008 MB & 0.878 [0.877,0.923] & 4.499 [4.475,4.668] & \$0.000058 & \$0.000235 & 111,100\\\midrule
+1769 MB (repeat, primary) & 0.870 [0.863,0.875] & 4.504 [4.413,4.616] & \$0.000030 & \$0.000138 & 111,000\\\bottomrule
+\end{tabular}}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figures/fig1_lambda_sweep.pdf}
+\caption{Median Lambda runtime versus memory, balanced sweep ($n=5$ per
+cell; 1769~MB repeat-block primary medians 0.870/4.504~s, $n=15$, in
+Table~\ref{tab:sweep}). Gains flatten after 1769~MB.}
+\label{fig:sweep}\end{figure}
+
 \subsection{Runtime across execution modes (RQ1)}
-Table~\ref{tab:runtime} and Figure~\ref{fig:runtime} summarise full-pipeline
-runtime. EC2 t3.micro and the local machine are comparable at 100,000 and
-500,000 rows (medians 1.06 vs.\ 1.12~s and 4.81 vs.\ 4.77~s), while EC2 is
-faster at 10,000 rows (0.11 vs.\ 0.31~s), where fixed local overheads
-dominate. Lambda at 512~MB is consistently slowest: 0.31, 3.30 and 16.69~s,
-i.e.\ 2.80$\times$, 3.12$\times$ and 3.47$\times$ the EC2 median. The gap
-grows with file size, consistent with Lambda's memory-proportional CPU
-allocation: 512~MB provides a fraction of a vCPU, whereas the t3.micro can
-burst across two vCPUs. Throughput at 500,000 rows is about 104,000 rows/s on
-EC2 versus 30,000 rows/s on Lambda. Interquartile ranges are narrow in all
-modes, so the ordering is not a noise artefact. The practical reading is
-that a single small Lambda function is a latency liability for files of this
-size; parallelism across files or a larger memory configuration would be
-needed to close the gap, neither of which we measured.
+Table~\ref{tab:runtime} and Figure~\ref{fig:runtime} compare modes on v2
+data. EC2 is fastest at 10,000 rows (0.117~s) and comparable to local at
+larger sizes; Lambda at 512~MB is $3.0\times$/$3.2\times$ the EC2 median at
+100,000/500,000 rows, but Lambda at 1769~MB (primary repeat block, 0.870/4.504~s, $n=15$) is
+comparable to EC2 (0.985/4.880~s) and local (1.269/4.968~s); the small
+median gaps should not be over-read, as Python versions differ
+(local/Lambda 3.12, EC2 3.9.25) and placement varies. ``Serverless is
+slower'' is therefore a statement about an under-provisioned 512~MB
+configuration, not the platform. No 10,000-row Lambda sweep was run, so no
+small-file Lambda claim is made.
 
-\begin{table}[t]
-\centering\small
-\caption{Full-pipeline runtime, median [IQR] seconds, $n=5$ per cell.}
+\begin{table}[t]\centering\small
+\caption{Full-pipeline median [IQR] runtime seconds. Local/EC2 $n=15$;
+Lambda 512~MB balanced sweep $n=5$, 1769~MB primary repeat block $n=15$
+(100,000/500,000 rows only; sweep 1769~MB medians 0.904/4.625~s).}
 \label{tab:runtime}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-Rows & Size (MB) & Local & EC2 t3.micro & Lambda 512~MB\\
-\midrule
-10,000 & 0.50 & 0.3149 [0.3147, 0.3218] & 0.1108 [0.1107, 0.1120] & 0.3103 [0.3085, 0.3122]\\
-100,000 & 5.05 & 1.1212 [1.1057, 1.1604] & 1.0568 [1.0064, 1.0596] & 3.2976 [3.2785, 3.3275]\\
-500,000 & 25.23 & 4.7719 [4.7445, 4.9816] & 4.8069 [4.8062, 4.8445] & 16.6919 [16.6424, 16.7287]\\
-\bottomrule
-\end{tabular}
-\end{table}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rrrrrr@{}}\toprule
+Rows & Size & Local & EC2 t3.micro & Lambda 512 MB & Lambda 1769 MB\\\midrule
+10,000 & 0.50 MB & 0.334 [0.281,0.396] & 0.117 [0.116,0.118] & --- & ---\\
+100,000 & 5.05 MB & 1.269 [1.224,1.422] & 0.985 [0.983,0.996] & 2.938 & 0.870\\
+500,000 & 25.23 MB & 4.968 [4.896,5.362] & 4.880 [4.875,5.005] & 15.422 & 4.504\\\bottomrule
+\end{tabular}}\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig1_runtime_comparison.pdf}
-\caption{Median full-pipeline runtime by execution mode and input size
-($n=5$, whiskers IQR, log scale). Lambda at 512~MB is 2.8--3.5$\times$
-slower than EC2 t3.micro.}
-\label{fig:runtime}
-\end{figure}
-
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_runtime_comparison.pdf}
+\caption{Median full-pipeline runtime by mode (linear scale). Lambda is shown
+only where swept (100,000/500,000 rows).}
+\label{fig:runtime}\end{figure}
 \subsection{Cost of correctness: validation and idempotency (RQ2)}
-Table~\ref{tab:ablation} and Figure~\ref{fig:overhead} report ablations on
-local and EC2. Validation overhead, computed from medians, ranges from
-+20.8\% to +45.5\% locally (the 10,000-row local estimate rests on a wide
-no-validation IQR and should be read cautiously) and from +24.2\% to +40.5\%
-on EC2. Idempotency overhead is within noise in five of six cells
-($-0.5\%$ to $+3.6\%$), with one +10.2\% EC2 cell at 100,000 rows whose
-no-idempotency confidence interval is wide. In short, checking rows costs
-real time; remembering which rows were loaded essentially does not.
+Table~\ref{tab:ablation} and Figure~\ref{fig:overhead} report 15-repetition
+ablations. Validation overhead (median ratio) is +14.6\%/+18.3\% locally and
++28.4\%/+27.6\% on EC2 at 100,000/500,000 rows; Mann--Whitney tests are
+significant after Holm correction with large effects (local Cliff's
+$\delta=0.83/0.71$; EC2 $\delta=0.88/1.00$). At 10,000 rows local differences
+are non-significant ($\delta\approx0$, shared-VM noise), so no local 10,000-row
+overhead percentage is quoted; EC2, with tight IQRs, shows +13.4\%.
+Idempotency first-run cost is +7.6\%/+6.0\% locally ($\delta=0.63/0.54$,
+Holm $p=0.015/0.038$) and +8.9\%/+9.6\% on EC2 ($\delta=1.00$): real, modest,
+and previously understated by a flawed insert-or-replace baseline that could
+neither create duplicates nor measure key cost.
 
-What validation buys is visible in Table~\ref{tab:quarantine}. The full
-pipeline quarantines 2.65\%, 2.53\% and 2.51\% of rows at the three sizes.
-Without validation, 339 additional invalid rows are admitted at 100,000 rows
-(97,806 loaded vs.\ 97,467) and 1,710 at 500,000 rows, while unparseable rows
-are still quarantined at load. Idempotency buys exact rerun safety: a second
-run of the same file loads 0 rows with idempotency and the entire file again
-(9,735 / 97,467 / 487,469 rows) without it.
+What validation buys must be stated incrementally. The full pipeline
+quarantines 316/3,051/15,044 rows (3.16\%/3.05\%/3.01\%), including semantic
+faults (at 100,000 rows: duplicate 1,010; type error 516; missing price 365;
+missing symbol 344; missing volume 311; invalid volume 263; invalid price
+242). Missing \texttt{event\_id} and missing \texttt{timestamp} do not
+appear: the generator blanks only symbol, price or volume, so those two
+presence checks remain untested by this workload. Without validation, only 84/842/4,184 additional bad rows are
+admitted---0.84\% of input at every size---because unparseable rows still fail
+at load and the primary key blocks duplicates. Validation's value is keeping
+that 0.84\% (missing symbols, non-positive prices, negative volumes) out of
+the sink with explicit reason codes, plus wholesale schema-drift quarantine
+(Section~5.4); it should not be credited with the full quarantine rate.
 
-\begin{table}[t]
-\centering\small
-\caption{Ablation medians (seconds) and overhead of the full pipeline.}
+Idempotency buys exact rerun safety at a price. Rerun loads 0 rows with the
+key and the entire file again without it, doubling the table
+(9,684$\to$19,368; 96,949$\to$193,898; 484,956$\to$969,912 true duplicate
+rows). Skipped-duplicate counts on rerun equal loaded rows plus in-file
+duplicates (e.g.\ 96,949 $+$ 1,010 $\approx$ 97,959 attempts), which explains
+their relation to Table~\ref{tab:quarantine}. Rerun median runtime is lower
+with the key locally at 100,000 rows (0.920 vs.\ 0.968~s) and similar on EC2,
+so duplicate suppression is not a rerun latency liability.
+
+\begin{table}[t]\centering\small
+\caption{Ablation medians (s), $n=15$, and full-pipeline overhead. Local
+10,000-row overheads are non-significant and omitted.}
 \label{tab:ablation}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Mode & Rows & Full & No valid. & Valid.\ overhead & No idemp. & Idemp.\ overhead\\
-\midrule
-Local & 10,000 & 0.3149 & 0.2165 & +45.5\% & 0.3040 & +3.6\%\\
-Local & 100,000 & 1.1212 & 0.8979 & +24.9\% & 1.1254 & $-$0.4\%\\
-Local & 500,000 & 4.7719 & 3.9490 & +20.8\% & 4.7464 & +0.5\%\\
-EC2 & 10,000 & 0.1108 & 0.0892 & +24.2\% & 0.1101 & +0.6\%\\
-EC2 & 100,000 & 1.0568 & 0.7523 & +40.5\% & 0.9592 & +10.2\%\\
-EC2 & 500,000 & 4.8069 & 3.8166 & +25.9\% & 4.8317 & $-$0.5\%\\
-\bottomrule
-\end{tabular}
-\end{table}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Mode & Rows & Full & No valid. & Valid.\ ovh. & No idemp. & Idemp.\ ovh.\\\midrule
+Local & 10,000 & 0.334 & 0.353 & n.s. & 0.316 & n.s.\\
+Local & 100,000 & 1.269 & 1.108 & +14.6\% & 1.179 & +7.6\%\\
+Local & 500,000 & 4.968 & 4.200 & +18.3\% & 4.687 & +6.0\%\\
+EC2 & 10,000 & 0.117 & 0.103 & +13.4\% & 0.120 & $-$2.5\%\\
+EC2 & 100,000 & 0.985 & 0.767 & +28.4\% & 0.905 & +8.9\%\\
+EC2 & 500,000 & 4.880 & 3.824 & +27.6\% & 4.453 & +9.6\%\\\bottomrule
+\end{tabular}}\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig2_validation_overhead.pdf}
-\caption{Validation overhead: full versus no-validation median runtime,
-local and EC2.}
-\label{fig:overhead}
-\end{figure}
+\begin{table}[t]\centering\small
+\caption{Mann--Whitney U tests, full vs.\ ablation first-run runtime,
+$n=15$ per cell, two-sided; Holm correction within each mode (6 tests).
+Cliff's $\delta>0$ means the full pipeline tends to be slower.}
+\label{tab:pvalues}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrr@{}}\toprule
+Mode & Comparison & Rows & $U$ & $p$ (Holm) & Cliff's $\delta$\\\midrule
+Local & vs.\ no validation & 10,000 & 111 & 1.000 & $-$0.01\\
+Local & vs.\ no idempotency & 10,000 & 105 & 1.000 & $-$0.07\\
+Local & vs.\ no validation & 100,000 & 206 & 0.00069 & 0.83\\
+Local & vs.\ no idempotency & 100,000 & 183 & 0.015 & 0.63\\
+Local & vs.\ no validation & 500,000 & 192 & 0.0053 & 0.71\\
+Local & vs.\ no idempotency & 500,000 & 173 & 0.038 & 0.54\\
+EC2 & vs.\ no validation & 10,000 & 225 & $2.0\times10^{-5}$ & 1.00\\
+EC2 & vs.\ no idempotency & 10,000 & 17 & $8.8\times10^{-5}$ & $-$0.85\\
+EC2 & vs.\ no validation & 100,000 & 211.5 & $8.8\times10^{-5}$ & 0.88\\
+EC2 & vs.\ no idempotency & 100,000 & 225 & $2.0\times10^{-5}$ & 1.00\\
+EC2 & vs.\ no validation & 500,000 & 225 & $2.0\times10^{-5}$ & 1.00\\
+EC2 & vs.\ no idempotency & 500,000 & 225 & $2.0\times10^{-5}$ & 1.00\\\bottomrule
+\end{tabular}}\end{table}
 
-\begin{table}[t]
-\centering\small
-\caption{Quarantine and idempotency outcomes; identical every repetition
-and across modes.}
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figures/fig3_correctness_overhead.pdf}
+\caption{Validation and idempotency median overhead at 100,000/500,000 rows,
+local and EC2 ($n=15$).}
+\label{fig:overhead}\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Quarantine and rerun outcomes; identical every repetition and mode.}
 \label{tab:quarantine}
-\begin{tabular}{@{}rrrrrrr@{}}
-\toprule
-Rows in & Loaded & Quarantined & Rate & In-file dup. & Rerun loaded & Rerun, no idemp.\\
-\midrule
-10,000 & 9,735 & 265 & 2.65\% & 110 & 0 & 9,735\\
-100,000 & 97,467 & 2,533 & 2.53\% & 1,007 & 0 & 97,467\\
-500,000 & 487,469 & 12,531 & 2.51\% & 5,017 & 0 & 487,469\\
-\bottomrule
-\end{tabular}
-\end{table}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Rows in & Loaded & Quarantined & Rate & Extra admitted, no valid. & Rerun, key & Table after rerun, no key\\\midrule
+10,000 & 9,684 & 316 & 3.16\% & 84 & 0 & 19,368\\
+100,000 & 96,949 & 3,051 & 3.05\% & 842 & 0 & 193,898\\
+500,000 & 484,956 & 15,044 & 3.01\% & 4,184 & 0 & 969,912\\\bottomrule
+\end{tabular}}\end{table}
 
-\subsection{Duplicate suppression on AWS}
-In the first Lambda block, warm-environment reuse kept the SQLite database
-between invocations. Repetitions two to five therefore loaded zero new rows,
-skipping 9,845 / 98,474 / 492,486 duplicates at the three sizes, with median
-runtimes of 0.2803 / 2.9652 / 15.9405~s on the duplicate-check path. We report
-this as qualitative evidence that keyed insert-or-ignore suppresses duplicate
-loads under real at-least-once-style redelivery on AWS, and as a caution that
-ephemeral storage persistence must be handled explicitly in serverless ETL
-design. These timings are not pooled with Table~\ref{tab:runtime}.
+\subsection{Failure, recovery and persistent-store idempotency (RQ2)}
+Table~\ref{tab:failure} separates failure modes at 100,000 rows (clean load
+96,949). A crash inside a single transaction rolls back fully in both modes:
+atomicity, not idempotency, provides safety, at full-reprocess cost. Once
+partial commits exist---the realistic production setting---only the keyed
+load recovers exactly; the unkeyed load creates 50,000 duplicates. Simulated
+redelivery ($\times3$) and truncated-file-plus-full-redelivery likewise
+produce 193,898 and 38,763 duplicates without the key and zero with it; no
+scenario lost rows after full redelivery. Schema drift
+(\texttt{price}$\to$\texttt{unit\_price}, 10,000 rows) loads 0 and quarantines
+all 10,000 rows by reason rather than loading corrupt data.
 
-\subsection{Cost model and break-even (RQ3)}
-Table~\ref{tab:cost} applies the stated billed-duration assumption.
-Lambda compute costs \$0.000017, \$0.000041 and \$0.000153 per run at the
-three sizes, i.e.\ \$0.0328, \$0.0082 and \$0.0061 per GB of input CSV; cost
-per GB falls with file size because the fixed per-request and overhead terms
-amortise. An always-on t3.micro costs \$0.0112 $\times$ 730 =
-\$8.176 per month for the instance alone. Break-even volumes are therefore
-about 494,000, 197,000 and 53,000 runs per month respectively
-(Figure~\ref{fig:breakeven}). Below those volumes Lambda compute is cheaper;
-above them, always-on EC2 compute is cheaper, before counting EBS, S3,
-transfer, CPU-credit and operational costs on the EC2 side and before
-Lambda's always-free tier, which would make genuinely small-team usage
-effectively free. If billed duration equalled pipeline runtime alone, cost
-per run would fall by 84\%, 33\% and 10\% at the three sizes, moving
-break-even volumes up proportionally; the qualitative conclusion is
-insensitive to the assumption at small-team volumes, which are orders of
-magnitude below break-even.
+\begin{table}[t]\centering\small
+\caption{Failure/recovery outcomes, 100,000-row file unless stated.}
+\label{tab:failure}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lll@{}}\toprule
+Scenario & Keyed insert-or-ignore & Unkeyed plain insert\\\midrule
+Crash, single transaction, rerun & Rollback; recover 96,949; 0 dup. & Same\\
+Crash, partial commits/10k, rerun & Recover remaining 46,949; 0 dup. & 50,000 duplicates\\
+Redelivery $\times3$ & 96,949 / 0 / 0; 0 dup. & Table 290,847; 193,898 dup.\\
+Truncated 40\%, then full file & 38,763 then 58,186; 0 dup./lost & 38,763 duplicates\\
+Schema drift, 10,000 rows & 0 loaded; 10,000 quarantined & Identical\\\bottomrule
+\end{tabular}}\end{table}
 
-\begin{table}[t]
-\centering\small
-\caption{Lambda list-price cost model, ap-south-1, 28 Dec 2026. Billed
-seconds $=$ median runtime $+$ 1.65~s (stated assumption).}
+The shared-store test addresses what local SQLite cannot: coordination
+across invocations. With full pipeline validation feeding the loader
+(96,949 valid rows), three identical cycles on shared MySQL 8.4.13 each gave
+the same counts: the keyed table stayed at 96,949 rows after initial load,
+sequential reload and then two-thread concurrent duplicate delivery (affected
+rows 96,949, then 0, then 0/0), while the unkeyed table grew
+96,949$\to$193,898$\to$387,796 rows per cycle (four copies of each valid
+row; 290,847 redundant copies). No errors were reported in any cycle. Phase
+times were 1.68--2.97~s; these are correctness observations, not an RDS
+latency comparison. An earlier single loader-level run, using its own
+valid-row filter (98,350 valid, 1,650 invalid) instead of full validation,
+likewise kept the keyed table stable (97,336 rows; the 1,014-row gap to
+98,350 is in-file duplicate valid identifiers blocked by the key) while the
+unkeyed table grew 98,350 to 393,400; it is retained for provenance and
+superseded by the repeated full-validation cycles above. Together with the
+local scenarios, the evidence supports duplicate prevention as a property of
+the durable store's primary key under sequential and concurrent redelivery,
+not of ephemeral function storage.
+
+\subsection{Integrated Lambda-to-RDS delivery}
+The integrated path confirms that the same duplicate-suppression property
+holds when Lambda itself performs validation and loading into the shared
+store, including under concurrent redelivery after a committed load and
+throttling
+(Table~\ref{tab:lambda-rds}). The first sequential delivery took 2.649~s and
+moved the keyed table from 0 to 96,949 rows; an immediate duplicate took
+2.333~s and left it at 96,949. Because the two sequential deliveries came first, the table already held
+96,949 rows before every concurrent batch and was not reset between
+batches: every concurrent insert therefore hit an existing key. This tests
+redelivery after a committed load, not concurrent first delivery into an
+empty table. Concurrent batches of 5, 10 and 25 copies (up to 10 concurrent;
+the 25 copies did not run simultaneously) had
+wall times of 10.49, 31.01 and 42.39~s and per-invocation handler runtimes
+of 6.6--7.8, 9.0--28.3 and 2.8--17.8~s, respectively. Every one of the 42
+post-fix invocation statistics records reported 96,949 valid rows, 3,051
+quarantined rows and a final database count of 96,949: no duplicate rows
+were created. Maximum observed concurrency was 10, matching the account
+limit; throttling reached 68 per minute, and the asynchronous retries all
+eventually succeeded. There were zero post-fix errors. Throttled retries
+explain batch wall time, not long handler runtimes, since a throttled event
+never starts the handler. The wide handler-runtime ranges, especially at 10
+copies, are consistent with database contention on the small shared
+instance, but that cause is untested here because no RDS performance
+metrics were collected. The correctness result should therefore not be read
+as a throughput result.
+
+The empty-table concurrent first-delivery test closes that gap
+(Table~\ref{tab:lambda-rds-empty}). In each of three cycles the table was
+truncated and verified at 0 rows before 10 copies were delivered in
+parallel. Batch wall times were 41.0, 71.3 and 71.3~s; every cycle ended at
+exactly 96,949 rows. All 30 invocation records reported database count
+before 0 and after 96,949, with zero errors, zero throttles and maximum
+concurrency 10. Correctness therefore held under concurrent first delivery,
+not only redelivery after a committed load. The cost was severe
+contention: handler durations ranged 22.0--68.2~s (mean 45.1~s), roughly
+18$\times$ the about 2.5~s sequential handler runtime, on the small shared
+db.t4g.micro instance. As before, database contention is the likely cause
+but is untested without RDS performance metrics. These are duplicate
+deliveries of one file against one small RDS instance, not distinct-file
+production load, and the result supports correctness, not concurrent
+throughput.
+
+\begin{table}[t]\centering\small
+\caption{Empty-table concurrent first delivery: keyed table truncated and
+verified at 0 rows, then 10 parallel copies of the 100,000-row file, three
+cycles. All 30 records: database count 0$\to$96,949; zero errors, zero
+throttles, maximum concurrency 10; handler duration 22.0--68.2~s, mean
+45.1~s.}
+\label{tab:lambda-rds-empty}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+Cycle & Copies & Batch wall time (s) & DB rows before & DB rows after\\\midrule
+1 & 10 & 41.0 & 0 (verified) & 96,949\\
+2 & 10 & 71.3 & 0 (verified) & 96,949\\
+3 & 10 & 71.3 & 0 (verified) & 96,949\\\bottomrule
+\end{tabular}}\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Integrated Lambda-to-RDS duplicate delivery, 100,000-row file,
+1769~MB Lambda in VPC with S3 gateway endpoint, RDS MySQL 8.4.13
+db.t4g.micro. All 42 post-fix records: 96,949 valid, 3,051 quarantined,
+database count after load 96,949, zero errors.}
+\label{tab:lambda-rds}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+Delivery & Copies & Batch wall time (s) & Handler runtime (s) & DB rows after\\\midrule
+Sequential first & 1 & --- & 2.649 & 0$\to$96,949\\
+Sequential duplicate & 1 & --- & 2.333 & 96,949\\
+Concurrent & 5 & 10.49 & 6.6--7.8 & 96,949\\
+Concurrent & 10 & 31.01 & 9.0--28.3 & 96,949\\
+Concurrent & 25 & 42.39 & 2.8--17.8 & 96,949\\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{Incidental warm-container observation}
+In the early Lambda block on v1 data, warm-environment reuse retained the
+SQLite database, so repetitions two to five loaded zero new rows on the
+duplicate-check path (medians 0.28/2.97/15.94~s at 10,000/100,000/500,000
+rows, 512~MB). We report this only as an incidental rerun observation and a
+design caution: retained ephemeral state can mask missing durable
+deduplication. It is not pooled with clean-load timings and is not evidence
+of reliable at-least-once handling, which Sections~5.4--5.5 test properly.
+
+\subsection{Cost scenarios and break-even (RQ3)}
+Table~\ref{tab:cost} and Figure~\ref{fig:cost} use like-for-like scenarios.
+Table~\ref{tab:cost} describes the SQLite-sink latency benchmark, not the
+integrated RDS architecture. At the 1769~MB sweet spot, Lambda compute from
+measured warm billed duration is \$0.000030/run (100,000 rows) and
+\$0.000138/run (500,000 rows), about \$0.0060 and \$0.0055 per GB of input
+CSV. The integrated Lambda-to-RDS sequential handler runtimes were
+2.333--2.649~s at 100,000 rows, against 0.870~s with SQLite; at about
+2.5~s billed, RDS-sink Lambda compute is roughly \$0.000072/run at 100,000
+rows, and the always-on break-even falls from about 269,000 to about
+113,000 runs/month, before adding RDS instance and storage cost. The RDS row
+in Table~\ref{tab:cost} makes this explicit; no 500,000-row RDS-sink cost
+was measured. S3 terms are the same order as compute: about \$0.0000154/file in
+requests plus, if the 25.23~MB input is retained a month, \$0.000588 storage,
+so a retained-file first-month total at 500,000 rows is roughly \$0.00074
+rather than the compute-only \$0.000138; storage dominates if files are kept.
+EC2 t3.micro scenarios are: always-on \$8.176/month compute (\$8.906 with
+8~GB gp3 EBS); modelled scheduled 1~h/day \$0.336 compute (\$1.066 with EBS billed
+while stopped; scenario only, no scheduler was measured); self-terminating about \$0.00019--0.00033/run depending on
+assumed boot time (60~s billing minimum). Per-job self-terminating runs
+were not measured---the EC2 blocks launched per block, not per file---so
+this is a modelled per-job cost, 1.4--2.4$\times$ Lambda's \$0.000138/run
+at 500,000 rows, not a measured equivalent. Break-even for 500,000-row Lambda compute is therefore 59,074
+runs/month against always-on EC2, 64,400 against always-on+EBS, but only
+2,428 against modelled scheduled compute and 7,700 against
+scheduled+EBS.
+Headline EC2 scenarios assume no public IPv4 address (private subnet with
+an S3 gateway endpoint). If a public IPv4 address is assigned at
+\$0.005/hour \cite{r51}, add \$3.65/month always-on, \$0.15/month for
+modelled scheduled use if the auto-assigned address is released on stop
+(\$3.65/month if an Elastic IP is retained while stopped), and about
+\$0.000083--0.000149 per self-terminating job over the modelled
+60--107~s lifetime. A
+scheduled hour can process roughly 700 500,000-row files at the EC2 median,
+so capacity is not binding at small-team volumes; freshness wait (up to the
+schedule interval) is. Lambda's defensible advantage is zero idle cost plus
+event-triggered freshness without scheduling/boot management, not an
+unconditional cost win. Free-tier allowances would make genuinely small usage
+cheaper still and are excluded for list-price comparability.
+
+
+\begin{table}[t]\centering\small
+\caption{Like-for-like cost accounting: what is measured, modelled, or
+excluded, per scenario. Break-evens in Table~\ref{tab:cost} and
+Figure~\ref{fig:cost} use the same Lambda compute cost
+(\$0.000138/run at 500,000 rows) and EC2 monthly compute figures, so they
+agree by construction.}
+\label{tab:accounting}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+Term & Lambda & EC2 scenarios & Basis\\\midrule
+Compute & Billed duration $\times$ memory & Hourly $\times$ hours assumed & Lambda measured warm billed; EC2 modelled hours\\
+Requests & \$0.20/million, in compute/run & --- & List price\\
+Storage & S3 input retention stated separately & EBS 8~GB stated separately & List price, modelled retention\\
+S3 requests & $\approx$\$0.000015/file & Same if same bucket & List price\\
+Logging/monitoring & Excluded & Excluded & Stated exclusion, both modes\\
+Network/transfer out & Excluded & Excluded; public IPv4 sensitivity in text & Stated exclusion, both modes\\
+Startup/shutdown & Cold init measured (111~ms) & Boot assumed 60~s min.\ billing & Lambda measured; EC2 modelled\\
+Operational labour/tax/free tier & Excluded & Excluded & Stated exclusion, both modes\\\bottomrule
+\end{tabular}}\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Cost scenarios, ap-south-1 list prices, 28 Dec 2026. Lambda at
+1769~MB with SQLite sink unless the RDS row is stated; break-evens are
+compute-only unless EBS is stated. Headline EC2 scenarios assume no public
+IPv4 address (see text for the public-IPv4 sensitivity).}
 \label{tab:cost}
-\begin{tabular}{@{}rrrrrr@{}}
-\toprule
-Rows/run & Runtime (s) & Billed (s) & Cost/run (USD) & Cost/GB (USD) & Break-even runs/month\\
-\midrule
-10,000 & 0.3103 & 1.9603 & 0.000017 & 0.0328 & 494,440\\
-100,000 & 3.2976 & 4.9476 & 0.000041 & 0.0082 & 197,345\\
-500,000 & 16.6919 & 18.3419 & 0.000153 & 0.0061 & 53,421\\
-\bottomrule
-\end{tabular}
-\end{table}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrr@{}}\toprule
+Item & 100,000 rows & 500,000 rows & Note\\\midrule
+Lambda compute/run (SQLite sink) & \$0.000030 & \$0.000138 & Measured warm billed duration\\
+Lambda compute/run (RDS sink) & $\approx$\$0.000072 & --- & Sequential handler 2.3--2.6 s, $\approx$2.5 s billed; excl.\ RDS instance/storage\\
+Break-even, RDS sink vs always-on EC2 & $\approx$113,000/mo & --- & Before RDS instance/storage cost\\
+S3 requests/file & \$0.000015 & \$0.000015 & 3 PUT $+$ 1 GET\\
+S3 storage, input retained 1 mo & \$0.000117 & \$0.000588 & \$0.025/GB-month\\
+Break-even vs always-on EC2 & 268,665/mo & 59,074/mo & \$8.176/mo compute\\
+Break-even vs modelled scheduled EC2 & 11,041/mo & 2,428/mo & 1 h/day, \$0.336/mo compute\\
+EC2 self-terminating/run (modelled, not per-job measured) & \multicolumn{2}{c}{\$0.00019--0.00033} & 1.4--2.4$\times$ Lambda at 500k; boot assumption in text\\\bottomrule
+\end{tabular}}\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig3_cost_breakeven.pdf}
-\caption{Monthly Lambda compute cost versus runs per month against an
-always-on EC2 t3.micro (\$8.18/month instance cost); markers show break-even
-volumes from Table~\ref{tab:cost}.}
-\label{fig:breakeven}
-\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{figures/fig4_cost_scenarios.pdf}
+\caption{Monthly Lambda compute cost (1769~MB, 500,000-row files, SQLite
+sink) against EC2 operating scenarios (scheduled = modelled), including
+always-on+EBS and scheduled+EBS lines. Markers: break-evens.}
+\label{fig:cost}\end{figure}
 
 \section{Discussion}
-The results separate three decisions that are often conflated. First,
-\emph{latency}: a single 512~MB Lambda function is simply slower than a
-small burstable VM for sequential file transformation, by a factor that grows
-with file size. Teams with freshness deadlines measured in seconds should
-either raise Lambda memory (buying proportionally more CPU), parallelise
-across files or partitions, or stay on batch servers. Second,
-\emph{correctness}: validation is the expensive part, idempotency is not.
-A 21--41\% runtime premium for keeping 2.5\% bad rows---and, without it,
-hundreds of parseable-but-invalid rows per file---out of the sink is usually
-worth paying, and it can be reduced by validating in a cheaper language
-runtime or vectorising checks rather than by dropping checks. There is no
-runtime excuse for non-idempotent loads. Third, \emph{cost and operations}:
-at volumes below tens of thousands of runs per month, event-driven compute
-cost is negligible next to the fixed cost and care of an always-on instance,
-and the always-free tier widens that margin further. The event-driven model
-also removes idle capacity and scheduling machinery, at the price of
-ephemeral-storage pitfalls (Section~5.3), payload and timeout limits, and
-harder local debugging.
+Three decisions should not be conflated. \emph{Latency} is a configuration
+decision: an under-provisioned 512~MB function is $3\times$ slower than a
+small burstable VM, while 1769~MB is comparable to it for about 8\% more compute cost
+than 512~MB, and 3008~MB wastes money. Memory tuning is therefore the first
+lever, before parallelism or platform switching; end-to-end freshness,
+including upload and trigger delay, remains unmeasured and could still favour
+either model. \emph{Correctness} has bounded, measurable prices: validation
+costs 15--28\% runtime to keep an incremental 0.84\% of semantically invalid
+rows out with auditable reasons and to quarantine schema drift wholesale;
+idempotency costs 6--10\% on first run to make rerun, redelivery,
+partial-commit recovery, concurrent redelivery after a committed load and
+concurrent first delivery into an empty table (three cycles, 10 parallel
+copies) safe against a shared keyed store, including through the integrated
+Lambda-to-RDS path
+under an account concurrency limit of 10 with throttled asynchronous retries
+eventually succeeding. Neither mechanism should be oversold---load-time parsing
+and the key already stop most bad rows, and atomicity, not idempotency,
+covers single-transaction crashes. \emph{Cost and operations} depend on the
+counterfactual: against an always-on server Lambda wins until tens of
+thousands of runs/month; against modelled scheduled EC2 the cost gap largely disappears, while
+modelled self-terminating EC2 is 1.4--2.4$\times$ Lambda per 500,000-row
+run (per-job runs not measured), and the choice turns on freshness, idle capacity and
+operational care.
 
-For a small team the decision rule suggested by our data is: default to
-event-driven ingestion with validation and idempotent loading; move to batch
-servers when sustained volume approaches the break-even range, when single
-files grow beyond comfortable function limits, or when a managed sink's
-connection limits make per-invocation loading the bottleneck. None of these
-thresholds is near typical small-team ingestion of a few files per hour.
+Decision rule for a small team: default to event-triggered batch at a tuned
+memory size (near one vCPU for this workload class) with validation and
+keyed idempotent loading into a shared durable store; choose scheduled batch (modelled here)
+when files can wait for a schedule, sustained volume approaches the scheduled
+break-even, single files exceed comfortable function limits, or sink
+connection limits make per-invocation loading the bottleneck; the integrated
+tests show correctness under duplicate-redelivery contention after a
+committed load and under concurrent first delivery into an empty table, but
+also wide runtime dispersion and, for empty-table first delivery, severe
+contention (handler durations 22.0--68.2~s, mean 45.1~s, versus about
+2.5~s sequentially; database contention is a likely but untested cause, no
+RDS metrics were collected), so connection
+and concurrency limits must be sized
+explicitly.
 
 \section{Threats to Validity}
-\textbf{Construct validity.} Runtime excludes data generation, upload time
-and, for Lambda, S3 download/upload except through the stated billed-duration
-assumption; end-to-end freshness latency would be higher in all modes.
-Cost excludes S3, EBS, transfer, CPU credits, taxes and free tiers, each of
-which shifts break-even somewhat; the direction of the small-volume
-conclusion is robust because observed break-even volumes are far above
-small-team usage. \textbf{Internal validity.} Five repetitions with narrow
-IQRs support the orderings reported, but EC2 burstable CPU credits and
-Lambda placement variability can shift absolute numbers; the local machine
-is uncontrolled and included only as a reference. One Lambda memory setting
-(512~MB) and one instance type (t3.micro) were measured; the latency ratio
-will narrow at higher Lambda memory. \textbf{External validity.} Data are
-synthetic, narrow (five columns) and fault-injected at fixed rates;
-production feeds differ in width, skew and error mix. The sink is SQLite,
-including in Lambda ephemeral storage; a network relational sink would add
-per-row or per-batch latency and connection-management effects not measured
-here. Results cover 0.5--25~MB files in one region; they do not speak to
-streaming ingestion, partitioned lakehouse writes, or gigabyte-scale files.
-\textbf{Reliability.} Deterministic counts matched across modes and
-repetitions, raw run logs and statistics files are retained, and the
-duplicate-path block is reported separately rather than pooled.
+\textbf{Construct.} Runtime excludes generation, upload and trigger delay;
+freshness latency is not claimed. Cost is a dated list-price model with
+stated exclusions (transfer, logs, CPU credits, labour, tax, free tier) and
+measured warm billed durations at 1769~MB (per-invocation REPORT lines;
+cold init reported separately) and a 0.30~s allowance for other sweep
+cells. Regional prices were re-verified against official AWS Price List
+API files for ap-south-1 with no differences. Scheduled EC2 is a modelled
+scenario, not a measured scheduler experiment, so schedule-wait and
+scheduler failure behaviour are unmeasured. \textbf{Internal.} Fifteen
+repetitions with effect sizes support ablation orderings; the local VM is
+shared and noisy at 10,000 rows, EC2 is burstable, Lambda placement varies,
+and Python versions differ (local/Lambda 3.12, EC2 3.9.25). Lambda repetitions are fifteen per size at 1769~MB and five per other
+sweep cell and sequential in the latency benchmark; concurrency is
+characterised only by the integrated duplicate-redelivery batches (5/10/25
+copies of one file after a committed load, up to 10 concurrent, account
+limit 10) and the empty-table concurrent first-delivery test (three cycles
+of 10 parallel copies), not by distinct-file load. The RDS
+tests are three full-validation correctness cycles plus the integrated
+Lambda-to-RDS batches, not a general latency or production load test. A
+pre-fix handler syntax error during integrated-test setup is excluded from
+reported results and retained as provenance.
+\textbf{External.} Synthetic, narrow, fixed-fault-rate data in one region at
+0.5--25~MB; production width, skew, compression, schema evolution and error
+mix will shift absolute numbers. The latency benchmark's Lambda sink is
+ephemeral SQLite; the integrated Lambda-to-RDS test covers network, VPC and
+shared-store effects for one 100,000-row file and duplicate-delivery
+batches, but not distinct-file concurrency, larger files, or connection-pool
+behaviour at production scale. Results do not speak to continuous
+streaming, partitioned lakehouse writes, or gigabyte files.
+\textbf{Reliability scope.} ``Reliability'' here means measured duplicate
+suppression and recovery in the tested scenarios only: the latency
+benchmark was sequential, failure/recovery scenarios were primarily local,
+the controlled shared-RDS test was three cycles (each reloading before
+the concurrent step) with two concurrent threads, and integrated
+Lambda-to-RDS redelivery after a committed load reached maximum
+concurrency 10 (the 25 copies did not run simultaneously) with throttling up to 68/minute, asynchronous retries all
+succeeding, zero post-fix errors and no duplicates across 42 invocations;
+empty-table concurrent first delivery (three cycles, 10 parallel copies,
+truncate verified at 0) ended at exactly 96,949 rows each cycle with zero
+errors/throttles across 30 invocations, but handler durations of
+22.0--68.2~s (mean 45.1~s) show severe contention, so correctness, not
+throughput, is supported.
+No production-scale distributed-reliability or exactly-once-execution claim
+is made. Deterministic counts
+matched across modes/repetitions; raw logs, statistics files and analysis
+scripts are public (below); the warm-container block is reported separately,
+never pooled.
 
 \section{Conclusion}
-Holding transformation code constant across local, EC2 batch and Lambda
-event-driven execution shows that, at small-team file sizes, event-driven
-execution trades latency for cost and operational simplicity: 2.8--3.5$\times$
-slower than a t3.micro, yet cheaper in compute until tens of thousands of
-runs per month. Row-level validation with quarantine costs roughly a fifth to
-two-fifths more runtime and demonstrably keeps invalid rows out of the sink;
-idempotent loading costs almost nothing and eliminates duplicate loads on
-rerun, including under warm-container redelivery on AWS. Future work should
-measure Lambda memory scaling and file-level parallelism, a managed
-relational sink, wider and production-like schemas, and managed alternatives
-such as Glue Data Quality under the same protocol.
+Holding code constant across local, self-terminating EC2 batch and Lambda
+event-triggered batch, with scheduled batch modelled for cost, shows that configuration, correctness mechanisms and
+operating scenario---not platform labels---determine the trade-offs. Lambda
+at 1769~MB is comparable to EC2 latency at 100,000--500,000 rows; validation costs
+15--28\% to exclude an incremental 0.84\% of invalid rows; keyed idempotency
+costs 6--10\% and prevents true duplication under rerun, redelivery,
+partial-commit recovery, sequential delivery, concurrent redelivery
+after a committed load and concurrent first delivery into an empty table
+(three cycles of 10 parallel copies, each ending at exactly 96,949 rows,
+zero errors/throttles) through integrated Lambda-to-RDS loading to shared
+MySQL, albeit with severe contention (mean handler duration 45.1~s versus
+about 2.5~s sequentially). Lambda compute (SQLite sink; roughly \$0.000072/run at
+100,000 rows with the RDS sink) is far cheaper than always-on EC2 at
+small-team volumes, but the margin collapses against modelled scheduled
+EC2 and modelled self-terminating EC2 costs 1.4--2.4$\times$ Lambda per
+500,000-row run, leaving zero idle
+cost and
+event-triggered freshness as its robust advantages. Future work: a measured scheduled-batch arm, distinct-file
+concurrency sweeps beyond the account limit tested here, wider
+production-like schemas, and managed
+alternatives such as Glue Data Quality under the same protocol.
 
 \section*{Statements and Declarations}
 \textbf{Competing interests:} The authors declare no competing interests.
 \textbf{Funding:} No funding was received; experiments ran on a free-plan AWS
 account and costs are modelled from published list prices.
-\textbf{Data availability:} Synthetic data are generated by the seeded
-generator in the project repository; raw run logs, per-run statistics files
-and summary tables underlying every number in this paper are retained with
-the code and available from the corresponding author on request
-(TODO: insert public repository URL before submission).
+\textbf{Data availability:} Code, seeded data generator, experiment and
+analysis scripts, retained raw run logs/statistics and manuscript sources are
+publicly available at
+\url{https://github.com/Adityaran07/aws-event-triggered-batch-pipeline}.
+Synthetic datasets are regenerated from seed~42; figure/table numbers trace
+to the retained result files in that repository.
 \textbf{Author contributions:} A.~Wanve: conceptualisation, methodology,
 original pipeline, validation, writing---review and editing. A.~Rangari:
-methodology, software (reference implementation and experiments), investigation,
-formal analysis, data curation, writing---original draft.
+methodology, software (reference implementation and experiments),
+investigation, formal analysis, data curation, writing---original draft.
 \textbf{AI-use declaration:} AI assistance (large language model tools) was
-used for code development, experiment scripting and manuscript drafting.
-All experiments were executed on the authors' AWS account, all reported
-numbers come from the retained run logs, and the authors reviewed and are
-responsible for the final text.
+used for code development, experiment scripting and manuscript drafting,
+beyond copy editing. All experiments were executed on the authors' AWS
+account, all reported numbers come from retained run logs, and the authors
+reviewed and are responsible for the final text.
 
-\begin{thebibliography}{46}
+\begin{thebibliography}{50}
 \bibitem{r1} Pogiatzis, A., \& Samakovitis, G. (2021). An Event-Driven Serverless ETL Pipeline on AWS. Applied Sciences, 11(1), 191. \url{https://doi.org/10.3390/app11010191}
 \bibitem{r2} Bodner, T., Radig, T., Justen, D., Ritter, D., \& Rabl, T. (2025). An Empirical Evaluation of Serverless Cloud Infrastructure for Large-Scale Data Processing. EDBT 2025, 935–948. \url{https://doi.org/10.48786/edbt.2025.76}
 \bibitem{r3} Allen, C., Li, X., Abdelfattah, A. S., Cerny, T., \& Taibi, D. (2024). Comparing Cost and Performance of Microservices and Serverless in AWS: EC2 vs Lambda. SDSC 2023 Revised Selected Papers, CCIS 2113, 60–72. \url{https://doi.org/10.1007/978-3-031-61816-1_5}
@@ -540,44 +937,49 @@ responsible for the final text.
 \bibitem{r5} Raza, A., Matta, I., Akhtar, N., Kalavri, V., \& Isahagian, V. (2021). SoK: Function-as-a-Service: From an Application Developer's Perspective. Journal of Systems Research, 1(1). \url{https://doi.org/10.5070/sr31154815}
 \bibitem{r6} Lin, C., \& Khazaei, H. (2021). Modeling and Optimization of Performance and Cost of Serverless Applications. IEEE Transactions on Parallel and Distributed Systems, 32(3), 615–632. \url{https://doi.org/10.1109/TPDS.2020.3028841}
 \bibitem{r7} Pfandzelter, T., Henning, S., Schirmer, T., Hasselbring, W., \& Bermbach, D. (2022). Streaming vs. Functions: A Cost Perspective on Cloud Event Processing. IEEE IC2E 2022, 67–78. \url{https://doi.org/10.1109/IC2E55432.2022.00015}
-\bibitem{r8} Lambion, D., Schmitz, R., Cordingly, R., Heydari, N., \& Lloyd, W. (2022). Characterizing X86 and ARM Serverless Performance Variation: A Natural Language Processing Case Study. ICPE '22 Companion. \url{https://doi.org/10.1145/3491204.3543506}
+\bibitem{r8} Lambion, D., Schmitz, R., Cordingly, R., Heydari, N., \& Lloyd, W. (2022). Characterizing X86 and ARM Serverless Performance Variation: A Natural Language Processing Case Study. ICPE '22 Companion, 69--75. \url{https://doi.org/10.1145/3491204.3543506}
 \bibitem{r9} Li, Y., Lin, Y., Wang, Y., Ye, K., \& Xu, C. (2023). Serverless Computing: State-of-the-Art, Challenges and Opportunities. IEEE Transactions on Services Computing, 16(2), 1522–1539. \url{https://doi.org/10.1109/TSC.2022.3166553}
 \bibitem{r10} Chen, X., Hung, L.-H., Cordingly, R., \& Lloyd, W. (2023). X86 vs. ARM64: An Investigation of Factors Influencing Serverless Performance. WoSC '23, 7–12. \url{https://doi.org/10.1145/3631295.3631394}
 \bibitem{r11} Denninnart, C., Chanikaphon, T., \& Amini Salehi, M. (2023). Efficiency in the Serverless Cloud Paradigm: A Survey on the Reusing and Approximation Aspects. Software: Practice and Experience, 53(10), 1853–1886. \url{https://doi.org/10.1002/spe.3233}
 \bibitem{r12} Hamza, M., Akbar, M. A., \& Capilla, R. (2024). Understanding Cost Dynamics of Serverless Computing: An Empirical Study. ICSOB 2023, LNBIP 500, 456–470. \url{https://doi.org/10.1007/978-3-031-53227-6_32}
 \bibitem{r13} Schirmer, T., Scheuner, J., Pfandzelter, T., \& Bermbach, D. (2024). FUSIONIZE++: Improving Serverless Application Performance Using Dynamic Task Inlining and Infrastructure Optimization. IEEE Transactions on Cloud Computing, 12(4), 1172–1185. \url{https://doi.org/10.1109/TCC.2024.3451108}
-\bibitem{r14} Shafiei, H., Khonsari, A., \& Mousavi, P. (2022). Serverless Computing: A Survey of Opportunities, Challenges, and Applications. ACM Computing Surveys. \url{https://doi.org/10.1145/3510611}
-\bibitem{r15} Eismann, S., et al. (2022). The State of Serverless Applications: Collection, Characterization, and Community Consensus. IEEE Transactions on Software Engineering. \url{https://doi.org/10.1109/TSE.2021.3113940}
-\bibitem{r16} Villamizar, M., et al. (2017). Cost comparison of running web applications in the cloud using monolithic, microservice, and AWS Lambda architectures. Service Oriented Computing and Applications. \url{https://doi.org/10.1007/s11761-017-0208-y}
-\bibitem{r17} Fragkoulis, M., Carbone, P., Kalavri, V., \& Katsifodimos, A. (2024). A survey on the evolution of stream processing systems. The VLDB Journal. \url{https://doi.org/10.1007/s00778-023-00819-8}
+\bibitem{r14} Shafiei, H., Khonsari, A., \& Mousavi, P. (2022). Serverless Computing: A Survey of Opportunities, Challenges, and Applications. ACM Computing Surveys, 54(11s), 1--32. \url{https://doi.org/10.1145/3510611}
+\bibitem{r15} Eismann, S., Scheuner, J., van Eyk, E., Schwinger, M., Grohmann, J., Herbst, N., Abad, C. L., \& Iosup, A. (2022). The State of Serverless Applications: Collection, Characterization, and Community Consensus. IEEE Transactions on Software Engineering, 48(10), 4152--4166. \url{https://doi.org/10.1109/TSE.2021.3113940}
+\bibitem{r16} Villamizar, M., Garc\'es, O., Ochoa, L., Castro, H., Salamanca, L., Verano, M., Casallas, R., Gil, S., Valencia, C., Zambrano, A., \& Lang, M. (2017). Cost comparison of running web applications in the cloud using monolithic, microservice, and AWS Lambda architectures. Service Oriented Computing and Applications, 11(2), 233--247. \url{https://doi.org/10.1007/s11761-017-0208-y}
+\bibitem{r17} Fragkoulis, M., Carbone, P., Kalavri, V., \& Katsifodimos, A. (2024). A survey on the evolution of stream processing systems. The VLDB Journal, 33(2), 507--541. \url{https://doi.org/10.1007/s00778-023-00819-8}
 \bibitem{r18} Raptis, T. P., \& Passarella, A. (2023). A Survey on Networked Data Streaming With Apache Kafka. IEEE Access. \url{https://doi.org/10.1109/ACCESS.2023.3303810}
 \bibitem{r19} Armbrust, M., Ghodsi, A., Xin, R., \& Zaharia, M. (2021). Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics. CIDR 2021. \url{https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf}
-\bibitem{r20} Armbrust, M., Das, T., Sun, L., et al. (2020). Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores. PVLDB. \url{https://doi.org/10.14778/3415478.3415560}
+\bibitem{r20} Armbrust, M., Das, T., Sun, L., Yavuz, B., Zhu, S., Murthy, M., Torres, J., van Hovell, H., Ionescu, A., \L{}uszczak, A., \'Switakowski, M., Szafra\'nski, M., Li, X., Ueshin, T., Mokhtar, M., Boncz, P., Ghodsi, A., Paranjpye, S., Senster, P., Xin, R., \& Zaharia, M. (2020). Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores. PVLDB, 13(12), 3411--3424. \url{https://doi.org/10.14778/3415478.3415560}
 \bibitem{r21} Azzabi, S., Alfughi, Z., \& Ouda, A. (2024). Data Lakes: A Survey of Concepts and Architectures. Computers, 13(7), 183. \url{https://doi.org/10.3390/computers13070183}
 \bibitem{r22} Schneider, J., Gröger, C., Lutsch, A., Schwarz, H., \& Mitschang, B. (2024). The Lakehouse: State of the Art on Concepts and Technologies. SN Computer Science. \url{https://doi.org/10.1007/s42979-024-02737-0}
-\bibitem{r23} Harby, A. A., \& Zulkernine, F. H. (2025). Data Lakehouse: A survey and experimental study. Information Systems. \url{https://doi.org/10.1016/j.is.2024.102460}
-\bibitem{r24} Janssen, N., Ilayperuma, T., Jayasinghe, J., Bukhsh, F., \& Daneva, M. (2024). The evolution of data storage architectures: examining the secure value of the Data Lakehouse. Journal of Data, Information and Management. \url{https://doi.org/10.1007/s42488-024-00132-1}
+\bibitem{r23} Harby, A. A., \& Zulkernine, F. (2025). Data Lakehouse: A survey and experimental study. Information Systems, 127, 102460. \url{https://doi.org/10.1016/j.is.2024.102460}
+\bibitem{r24} Janssen, N., Ilayperuma, T., Jayasinghe, J., Bukhsh, F., \& Daneva, M. (2024). The evolution of data storage architectures: examining the secure value of the Data Lakehouse. Journal of Data, Information and Management, 6(4), 309--334. \url{https://doi.org/10.1007/s42488-024-00132-1}
 \bibitem{r25} Ehrlinger, L., \& Wöß, W. (2022). A Survey of Data Quality Measurement and Monitoring Tools. Frontiers in Big Data, 5:850611. \url{https://doi.org/10.3389/fdata.2022.850611}
-\bibitem{r26} Redyuk, S., Kaoudi, Z., Markl, V., \& Schelter, S. (2021). Automating Data Quality Validation for Dynamic Data Ingestion. EDBT 2021. \url{https://doi.org/10.5441/002/edbt.2021.07}
-\bibitem{r27} Tu, D., et al. (2023). Auto-Validate by-History: Auto-Program Data Quality Constraints to Validate Recurring Data Pipelines. KDD '23. \url{https://doi.org/10.1145/3580305.3599776}
+\bibitem{r26} Redyuk, S., Kaoudi, Z., Markl, V., \& Schelter, S. (2021). Automating Data Quality Validation for Dynamic Data Ingestion. EDBT 2021, 61--72. \url{https://doi.org/10.5441/002/edbt.2021.07}
+\bibitem{r27} Tu, D., He, Y., Cui, W., Ge, S., Zhang, H., Han, S., Zhang, D., \& Chaudhuri, S. (2023). Auto-Validate by-History: Auto-Program Data Quality Constraints to Validate Recurring Data Pipelines. KDD '23, 4991--5003. \url{https://doi.org/10.1145/3580305.3599776}
 \bibitem{r28} Shankar, S., Fawaz, L., Gyllstrom, K., \& Parameswaran, A. G. (2023). Automatic and Precise Data Validation for Machine Learning. CIKM '23. \url{https://doi.org/10.1145/3583780.3614786}
 \bibitem{r29} Biessmann, F., Golebiowski, J., Rukat, T., Lange, D., \& Schmidt, P. (2021). Automated Data Validation in Machine Learning Systems. IEEE Data Engineering Bulletin, 44(1), 51–65. \url{https://www.amazon.science/publications/automated-data-validation-in-machine-learning-systems}
 \bibitem{r30} Zhang, L., Jeong, D., \& Lee, S. (2021). Data Quality Management in the Internet of Things. Sensors, 21(17), 5834. \url{https://doi.org/10.3390/s21175834}
-\bibitem{r31} Sambasivan, N., et al. (2021). ``Everyone Wants to Do the Model Work, Not the Data Work": Data Cascades in High-Stakes AI. CHI '21. \url{https://doi.org/10.1145/3411764.3445518}
+\bibitem{r31} Sambasivan, N., Kapania, S., Highfill, H., Akrong, D., Paritosh, P., \& Aroyo, L. M. (2021). ``Everyone Wants to Do the Model Work, Not the Data Work": Data Cascades in High-Stakes AI. CHI '21, 1--15. \url{https://doi.org/10.1145/3411764.3445518}
 \bibitem{r32} Li, P., Rao, X., Blase, J., Zhang, Y., Chu, X., \& Zhang, C. (2021). CleanML: A Study for Evaluating the Impact of Data Cleaning on ML Classification Tasks. IEEE ICDE 2021. \url{https://doi.org/10.1109/ICDE51399.2021.00009}
-\bibitem{r33} Brahmia, Z., Grandi, F., \& Oliboni, B. (2024). A Literature Review on Schema Evolution in Databases. Computing Open, 2. \url{https://doi.org/10.1142/s2972370124300012}
-\bibitem{r34} Priestley, M., O'Donnell, F., \& Simperl, E. (2023). A Survey of Data Quality Requirements That Matter in ML Development Pipelines. Journal of Data and Information Quality. \url{https://doi.org/10.1145/3592616}
-\bibitem{r35} Foidl, H., Golendukhina, V., Ramler, R., \& Felderer, M. (2024). Data pipeline quality: Influencing factors, root causes of data-related issues, and processing problem areas for developers. Journal of Systems and Software. \url{https://doi.org/10.1016/j.jss.2023.111855}
+\bibitem{r33} Brahmia, Z., Grandi, F., \& Oliboni, B. (2024). A Literature Review on Schema Evolution in Databases. Computing Open, 2, 2430001. \url{https://doi.org/10.1142/s2972370124300012}
+\bibitem{r34} Priestley, M., O'Donnell, F., \& Simperl, E. (2023). A Survey of Data Quality Requirements That Matter in ML Development Pipelines. Journal of Data and Information Quality, 15(2), 1--39. \url{https://doi.org/10.1145/3592616}
+\bibitem{r35} Foidl, H., Golendukhina, V., Ramler, R., \& Felderer, M. (2024). Data pipeline quality: Influencing factors, root causes of data-related issues, and processing problem areas for developers. Journal of Systems and Software, 207, 111855. \url{https://doi.org/10.1016/j.jss.2023.111855}
 \bibitem{r36} Breck, E., Polyzotis, N., Roy, S., Whang, S. E., \& Zinkevich, M. (2019). Data Validation for Machine Learning. SysML 2019. \url{https://mlsys.org/Conferences/2019/doc/2019/167.pdf}
 \bibitem{r37} Schelter, S., Lange, D., Schmidt, P., Celikel, M., Biessmann, F., \& Grafberger, A. (2018). Automating Large-Scale Data Quality Verification. PVLDB, 11(12), 1781–1794. \url{https://doi.org/10.14778/3229863.3229867}
-\bibitem{r38} Kallas, K., Zhang, H., Alur, R., Angel, S., \& Liu, V. (2023). Executing Microservice Applications on Serverless, Correctly. Proc. ACM Program. Lang. (POPL). \url{https://doi.org/10.1145/3571206}
-\bibitem{r39} Sreekanti, V., Wu, C., Chhatrapati, S., Gonzalez, J. E., Hellerstein, J. M., \& Faleiro, J. M. (2020). A Fault-Tolerance Shim for Serverless Computing. EuroSys 2020. \url{https://doi.org/10.1145/3342195.3387535}
-\bibitem{r40} Silvestre, P. F., Fragkoulis, M., Spinellis, D., \& Katsifodimos, A. (2021). Clonos: Consistent Causal Recovery for Highly-Available Streaming Dataflows. SIGMOD '21. \url{https://doi.org/10.1145/3448016.3457320}
-\bibitem{r41} Carbone, P., Ewen, S., Fóra, G., Haridi, S., Richter, S., \& Tzoumas, K. (2017). State Management in Apache Flink: Consistent Stateful Distributed Stream Processing. PVLDB. \url{https://doi.org/10.14778/3137765.3137777}
-\bibitem{r42} Rehman, A. U., Aguiar, R. L., \& Barraca, J. P. (2022). Fault-Tolerance in the Scope of Cloud Computing. IEEE Access. \url{https://doi.org/10.1109/ACCESS.2022.3182211}
-\bibitem{r43} Amazon Web Services. AWS Lambda Pricing. \url{https://aws.amazon.com/lambda/pricing}
+\bibitem{r38} Kallas, K., Zhang, H., Alur, R., Angel, S., \& Liu, V. (2023). Executing Microservice Applications on Serverless, Correctly. Proc. ACM Program. Lang., 7(POPL), 367--395. \url{https://doi.org/10.1145/3571206}
+\bibitem{r39} Sreekanti, V., Wu, C., Chhatrapati, S., Gonzalez, J. E., Hellerstein, J. M., \& Faleiro, J. M. (2020). A Fault-Tolerance Shim for Serverless Computing. EuroSys 2020, 1--15. \url{https://doi.org/10.1145/3342195.3387535}
+\bibitem{r40} Silvestre, P. F., Fragkoulis, M., Spinellis, D., \& Katsifodimos, A. (2021). Clonos: Consistent Causal Recovery for Highly-Available Streaming Dataflows. SIGMOD '21, 1637--1650. \url{https://doi.org/10.1145/3448016.3457320}
+\bibitem{r41} Carbone, P., Ewen, S., F\'ora, G., Haridi, S., Richter, S., \& Tzoumas, K. (2017). State Management in Apache Flink: Consistent Stateful Distributed Stream Processing. PVLDB, 10(12), 1718--1729. \url{https://doi.org/10.14778/3137765.3137777}
+\bibitem{r42} Rehman, A. U., Aguiar, R. L., \& Barraca, J. P. (2022). Fault-Tolerance in the Scope of Cloud Computing. IEEE Access, 10, 63422--63441. \url{https://doi.org/10.1109/ACCESS.2022.3182211}
+\bibitem{r43} Amazon Web Services. AWS Lambda Pricing. Accessed 28 Dec 2026. \url{https://aws.amazon.com/lambda/pricing}
+\bibitem{r47} Amazon Web Services. Amazon EC2 On-Demand Instance Pricing. Accessed 28 Dec 2026. \url{https://aws.amazon.com/ec2/pricing/on-demand/}
+\bibitem{r48} Amazon Web Services. Amazon S3 Pricing. Accessed 28 Dec 2026. \url{https://aws.amazon.com/s3/pricing/}
+\bibitem{r49} Amazon Web Services. Amazon EBS Pricing. Accessed 28 Dec 2026. \url{https://aws.amazon.com/ebs/pricing}
+\bibitem{r50} Amazon Web Services. Amazon RDS Pricing. Accessed 28 Dec 2026. \url{https://aws.amazon.com/rds/pricing/}
 \bibitem{r44} Amazon Web Services. AWS Glue Data Quality. AWS Glue Developer Guide. \url{https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html}
 \bibitem{r45} Amazon Web Services. Capturing Records of Lambda Asynchronous Invocations. AWS Lambda Developer Guide. \url{https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html}
 \bibitem{r46} Great Expectations. Great Expectations Overview. \url{https://docs.greatexpectations.io/docs/0.18/reference/learn/conceptual_guides/gx_overview/}
+\bibitem{r51} Amazon Web Services. Amazon VPC Pricing (public IPv4 address pricing). Accessed 29 Dec 2026. \url{https://aws.amazon.com/vpc/pricing/}
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,673 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "validation": true,
+  "sizes": {
+    "10000": {
+      "key": "raw/exp_10000_1.csv",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 1.306,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 1.2778
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 1.028,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 1.0026
+          }
+        },
+        {
+          "rep": 3,
+          "wall_s": 0.882,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8587
+          }
+        },
+        {
+          "rep": 4,
+          "wall_s": 0.915,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8944
+          }
+        },
+        {
+          "rep": 5,
+          "wall_s": 0.831,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8035
+          }
+        },
+        {
+          "rep": 6,
+          "wall_s": 0.945,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.9189
+          }
+        },
+        {
+          "rep": 7,
+          "wall_s": 0.927,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.9014
+          }
+        },
+        {
+          "rep": 8,
+          "wall_s": 0.91,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8837
+          }
+        },
+        {
+          "rep": 9,
+          "wall_s": 0.824,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.7969
+          }
+        },
+        {
+          "rep": 10,
+          "wall_s": 0.903,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8795
+          }
+        },
+        {
+          "rep": 11,
+          "wall_s": 0.882,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8571
+          }
+        },
+        {
+          "rep": 12,
+          "wall_s": 0.882,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8546
+          }
+        },
+        {
+          "rep": 13,
+          "wall_s": 0.927,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.8873
+          }
+        },
+        {
+          "rep": 14,
+          "wall_s": 0.788,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.7635
+          }
+        },
+        {
+          "rep": 15,
+          "wall_s": 0.952,
+          "rows": 9735,
+          "result": {
+            "key": "raw/exp_10000_1.csv",
+            "rows_in": 10000,
+            "valid": 9735,
+            "quarantined": 265,
+            "db_before": 0,
+            "db_after": 9735,
+            "runtime_sec": 0.9262
+          }
+        }
+      ],
+      "n": 15,
+      "mean_s": 0.927,
+      "median_s": 0.91,
+      "stdev_s": 0.116,
+      "min_s": 0.788,
+      "max_s": 1.306,
+      "rows": 9735
+    },
+    "100000": {
+      "key": "raw/exp_100000_1.csv",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 5.094,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.0542
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 5.083,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.0419
+          }
+        },
+        {
+          "rep": 3,
+          "wall_s": 5.229,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1879
+          }
+        },
+        {
+          "rep": 4,
+          "wall_s": 5.231,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.192
+          }
+        },
+        {
+          "rep": 5,
+          "wall_s": 5.18,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1417
+          }
+        },
+        {
+          "rep": 6,
+          "wall_s": 5.109,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.072
+          }
+        },
+        {
+          "rep": 7,
+          "wall_s": 5.493,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.4281
+          }
+        },
+        {
+          "rep": 8,
+          "wall_s": 5.2,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1612
+          }
+        },
+        {
+          "rep": 9,
+          "wall_s": 5.175,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1349
+          }
+        },
+        {
+          "rep": 10,
+          "wall_s": 5.137,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1003
+          }
+        },
+        {
+          "rep": 11,
+          "wall_s": 5.272,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.2336
+          }
+        },
+        {
+          "rep": 12,
+          "wall_s": 5.099,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.0619
+          }
+        },
+        {
+          "rep": 13,
+          "wall_s": 5.175,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1344
+          }
+        },
+        {
+          "rep": 14,
+          "wall_s": 5.076,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.0399
+          }
+        },
+        {
+          "rep": 15,
+          "wall_s": 5.168,
+          "rows": 96949,
+          "result": {
+            "key": "raw/exp_100000_1.csv",
+            "rows_in": 100000,
+            "valid": 96949,
+            "quarantined": 3051,
+            "db_before": 0,
+            "db_after": 96949,
+            "runtime_sec": 5.1303
+          }
+        }
+      ],
+      "n": 15,
+      "mean_s": 5.181,
+      "median_s": 5.175,
+      "stdev_s": 0.101,
+      "min_s": 5.076,
+      "max_s": 5.493,
+      "rows": 96949
+    },
+    "500000": {
+      "key": "raw/exp_500000_1.csv",
+      "runs": [
+        {
+          "rep": 1,
+          "wall_s": 27.213,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 26.89
+          }
+        },
+        {
+          "rep": 2,
+          "wall_s": 25.751,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.4137
+          }
+        },
+        {
+          "rep": 3,
+          "wall_s": 25.896,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.5658
+          }
+        },
+        {
+          "rep": 4,
+          "wall_s": 25.346,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.0212
+          }
+        },
+        {
+          "rep": 5,
+          "wall_s": 25.617,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.2861
+          }
+        },
+        {
+          "rep": 6,
+          "wall_s": 26.001,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.6476
+          }
+        },
+        {
+          "rep": 7,
+          "wall_s": 25.842,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.5778
+          }
+        },
+        {
+          "rep": 8,
+          "wall_s": 26.092,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.786
+          }
+        },
+        {
+          "rep": 9,
+          "wall_s": 25.298,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.0946
+          }
+        },
+        {
+          "rep": 10,
+          "wall_s": 26.101,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.8503
+          }
+        },
+        {
+          "rep": 11,
+          "wall_s": 25.758,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.4282
+          }
+        },
+        {
+          "rep": 12,
+          "wall_s": 26.021,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.8804
+          }
+        },
+        {
+          "rep": 13,
+          "wall_s": 25.6,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.2805
+          }
+        },
+        {
+          "rep": 14,
+          "wall_s": 25.64,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.3757
+          }
+        },
+        {
+          "rep": 15,
+          "wall_s": 26.019,
+          "rows": 484956,
+          "result": {
+            "key": "raw/exp_500000_1.csv",
+            "rows_in": 500000,
+            "valid": 484956,
+            "quarantined": 15044,
+            "db_before": 0,
+            "db_after": 484956,
+            "runtime_sec": 25.7475
+          }
+        }
+      ],
+      "n": 15,
+      "mean_s": 25.88,
+      "median_s": 25.842,
+      "stdev_s": 0.431,
+      "min_s": 25.298,
+      "max_s": 27.213,
+      "rows": 484956
+    }
+  }
+}

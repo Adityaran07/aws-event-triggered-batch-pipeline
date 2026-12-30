@@ -1,0 +1,19 @@
+{
+  "input_file": "/tmp/exp_500000_3.csv",
+  "rows_in": 500000,
+  "rows_loaded": 484956,
+  "rows_quarantined": 15044,
+  "duplicates_skipped": 4986,
+  "quarantine_by_reason": {
+    "invalid_volume": 1253,
+    "missing_volume": 1678,
+    "duplicate_event_id": 4986,
+    "missing_price": 1653,
+    "invalid_price": 1246,
+    "type_error": 2505,
+    "missing_symbol": 1723
+  },
+  "table_rows_after": 484956,
+  "runtime_sec": 15.0543,
+  "file_hash": "49764a759871289a6faa5e2d6bc451f155c947e9a0b72bbd50c3d54c2e522afa"
+}
