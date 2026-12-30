@@ -1,4 +1,4 @@
-% Cluster Computing version v17 (30 Dec 2026): sn-jnl iicol two-column,
+% Cluster Computing version v18 (30 Dec 2026): sn-jnl iicol two-column,
 \documentclass[pdflatex,sn-basic,Numbered,iicol]{sn-jnl}
 \usepackage{graphicx}%
 \usepackage{booktabs}%
@@ -121,10 +121,14 @@ before function concurrency. The workload has no distributed processing or
 cluster-level resource management, and files reach only 25~MB; claims are
 bounded accordingly.
 
-Together these provide an experimentally grounded decision framework for
-selecting a cloud execution model while accounting for performance, data
-correctness, duplicate protection, and operating cost. No claim is made to
-have invented validation, idempotency, or serverless ETL.
+Analytically, the gap is not another platform benchmark. Prior work
+establishes each mechanism separately, so the open question is interaction:
+whether correctness mechanisms change the execution-model ranking, whether
+duplicate safety survives concurrent first delivery into a relational sink,
+and whether loader choice reverses the concurrency conclusion. Those
+interactions, measured with one code base and ablations, are the
+contribution; no claim is made to have invented validation, idempotency,
+or serverless ETL.
 
 The headline result revises the naive ``serverless is slower'' reading.
 At 512~MB Lambda is about $3\times$ slower than EC2; at 1769~MB it is comparable to
@@ -332,6 +336,15 @@ core against SQLite in ephemeral storage, and writes quarantine and JSON
 statistics to \texttt{processed/}. The RDS-sink function was configured with a 900~s timeout, consistent with distinct-file handlers running up to 304.5~s with no errors. Because a complete file is processed after
 upload, this is event-triggered batch file ingestion, distinct from both
 scheduled batch and continuous row streaming. End-to-end wall time from delivery to statistics record was measured for the shared-store benchmark (Section~5.5); upload and trigger delay for the original SQLite benchmark and EC2 boot remain unmeasured.
+
+Comparability is limited and claims are scoped accordingly: local
+(Python 3.12.3, 4 vCPU shared VM), EC2 main block (Python 3.9.25,
+t3.micro, burstable, credit balance unrecorded) and Lambda (Python 3.12,
+memory-scaled CPU) differ in runtime, hardware and placement, so similar
+runtimes show comparable outcomes for these configurations, not equivalent
+platform performance. The EC2 Python 3.12.3 shared-store rerun removes the
+version difference only for that block; the SQLite ablations were not
+rerun at matched versions.
 
 Ephemeral storage needs care. Lambda may reuse a warm execution environment,
 including its filesystem, across invocations. An early block exposed this:
@@ -819,7 +832,18 @@ with throughput collapse on this small instance.
 A smaller follow-up batch of ten distinct 10,000-row files, derived from the earlier v1 dataset (9,735 valid rows per file, hence 97,350 total, not the v2 count of 9,684 per file), tested client concurrency 1, 2 and 5 (reserved concurrency could not be set: the account limit is 10 and Lambda requires at least 10 unreserved, so client-side limiting was used instead). All runs ended at exactly 97,350 rows with no errors or throttles. Wall time fell from 4.288~s at concurrency 1 to 2.242~s at 2 and 1.958~s at 5, while summed handler time rose from 3.818~s to 4.014~s and 8.514~s and estimated Lambda compute cost rose from \$0.000112 to \$0.000118 and \$0.000247 for the batch. At this smaller file size, concurrency 2 roughly halved wall time at near-equal cost, whereas concurrency 5 bought little further wall-time improvement at about double the compute cost. This single batch per level supports sizing sink concurrency conservatively, but it does not reproduce the 100,000-row collapse or establish an optimal level.
 
 
-A multi-worker scaling series with the bulk-copy loader (Table~\ref{tab:multiworker}) scaled throughput sublinearly on both workloads: median throughput rose from 130,693 to 576,135 rows/s (wide) and 139,876 to 551,804 rows/s (skewed) between concurrency 1 and 10, i.e.\ speedups of 4.41$\times$ and 3.94$\times$ at efficiencies of 0.44 and 0.39. All 24 validator-on runs loaded exactly 99,900 valid rows per file with zero invalid rows in the database and zero errors. This does not contradict the 315.3~s batch above: that batch used the \texttt{executemany} loader, whereas this series used bulk copy, so loader path, not concurrency alone, separates the two outcomes. Validator-off runs at concurrency 5 admitted all 500 invalid rows per five-file batch into the database, at median throughput 417,795 (wide) and 421,784 rows/s (skewed), no faster than validator-on medians (427,599 and 479,344 rows/s) within three repeats; the correctness cost of disabling validation is exact, its speed benefit unproven here. EC2 processed six files in 3.994~s (wide) and 4.060~s (skewed) on one worker; three workers took 46.762~s and 11.362~s wall including provisioning, while per-file processing stayed about 0.65--0.84~s, so no EC2 multi-worker speedup or disadvantage is claimed: provisioning dominated this single-repeat comparison and it is not a scaling measurement.
+A multi-worker scaling series with the bulk-copy loader (Table~\ref{tab:multiworker}) scaled throughput sublinearly on both workloads: median throughput rose from 130,693 to 576,135 rows/s (wide) and 139,876 to 551,804 rows/s (skewed) between concurrency 1 and 10, i.e.\ speedups of 4.41$\times$ and 3.94$\times$ at efficiencies of 0.44 and 0.39. All 24 validator-on runs loaded exactly 99,900 valid rows per file with zero invalid rows in the database and zero errors. This does not contradict the 315.3~s batch above: that batch used the \texttt{executemany} loader, whereas this series used bulk copy, so loader path, not concurrency alone, separates the two outcomes. Variability at $n=3$ is material: throughput ranges were
+130,371--130,901, 135,604--272,367, 279,716--447,460 and
+519,049--579,036 rows/s for wide at concurrency 1/2/5/10 (coefficients of
+variation 0.2\%, 32.9\%, 23.8\%, 6.1\%), and 127,861--143,747,
+248,543--288,262, 453,123--489,978 and 507,240--592,268 rows/s for skewed
+(CV 6.0\%, 7.6\%, 4.0\%, 7.7\%). With three repeats, bootstrap confidence
+intervals would be unstable and are not presented as precise; medians,
+ranges and CVs are the uncertainty statement, and speedups are indicative,
+not scaling laws. Loader and engine effects remain unresolved: bulk COPY
+on PostgreSQL versus \texttt{executemany} on MySQL confounds loader,
+engine, workload and instance state, so bulk COPY alone is not credited
+with the improvement. Validator-off runs at concurrency 5 admitted all 500 invalid rows per five-file batch into the database, at median throughput 417,795 (wide) and 421,784 rows/s (skewed), no faster than validator-on medians (427,599 and 479,344 rows/s) within three repeats; the correctness cost of disabling validation is exact, its speed benefit unproven here. EC2 processed six files in 3.994~s (wide) and 4.060~s (skewed) on one worker; three workers took 46.762~s and 11.362~s wall including provisioning, while per-file processing stayed about 0.65--0.84~s, so no EC2 multi-worker speedup or disadvantage is claimed: provisioning dominated this single-repeat comparison and it is not a scaling measurement.
 
 \begin{table}[t]
 \caption{Multi-worker distinct-file scaling, Lambda 1769~MB, bulk-copy loader, distinct 100,000-row files, median of three repeats. Speedup and efficiency are relative to concurrency 1 throughput.}
@@ -1070,7 +1094,7 @@ than 512~MB at 500,000 rows only (about 29\% more at 100,000 rows), and 3008~MB 
 lever, before parallelism or platform switching; end-to-end wall time was measured for the shared-store benchmark, but upload/trigger delay in the original benchmark and EC2 boot remain unmeasured. \emph{Correctness} has bounded, measurable prices: final validation
 costs 26.0--26.9\% local runtime to keep an incremental 0.84\% of semantically invalid
 rows out with auditable reasons and to quarantine schema drift wholesale;
-idempotency costs 6.0--9.6\% on first run and made rerun, redelivery and partial-commit recovery safe in local tests. Against a shared keyed store, it also handled concurrent redelivery after a committed load and concurrent first delivery into an empty table (three cycles, 10 parallel copies), including through the integrated Lambda-to-RDS path under an account concurrency limit of 10, with throttled asynchronous retries eventually succeeding. Neither mechanism should be oversold: load-time parsing
+that validation figure is specific to this row-at-a-time Python implementation (including double parsing), not a universal validation cost; idempotency costs 6.0--9.6\% on first run and made rerun, redelivery and partial-commit recovery safe in local tests. Against a shared keyed store, it also handled concurrent redelivery after a committed load and concurrent first delivery into an empty table (three cycles, 10 parallel copies), including through the integrated Lambda-to-RDS path under an account concurrency limit of 10, with throttled asynchronous retries eventually succeeding. Neither mechanism should be oversold: load-time parsing
 and the key already stop most bad rows, and atomicity, not idempotency,
 covers single-transaction crashes. \emph{Cost and operations} depend on the
 counterfactual: against an always-on server Lambda wins until tens of
@@ -1131,9 +1155,12 @@ runs/month before store cost. But the margin collapses against modelled schedule
 EC2 and modelled self-terminating EC2 costs 1.4--2.4$\times$ Lambda per
 500,000-row run, leaving zero idle
 cost and
-event-triggered freshness as its robust advantages. In a single batch, ten distinct files took 315.3~s together versus an estimated 33~s sequentially (not measured), at roughly \$0.008 compute per file; contention at the shared sink is the likely cause, and this is not a general scaling claim. Bulk-copy distinct-file scaling reached 4.41/3.94$\times$ throughput at concurrency 10 for wide/skewed files. Future work: a measured scheduled-batch arm, concurrency beyond the account limit of 10, wider
-production-like schemas, and managed
-alternatives such as Glue Data Quality under the same protocol.
+event-triggered freshness as its robust advantages. In a single batch, ten distinct files took 315.3~s together versus an estimated 33~s sequentially (not measured), at roughly \$0.008 compute per file; contention at the shared sink is the likely cause, and this is not a general scaling claim. Bulk-copy distinct-file scaling reached 4.41/3.94$\times$ throughput at concurrency 10 for wide/skewed files. \textbf{Practical recommendations} (distinct from the findings above):
+tune memory near single-thread saturation, budget validation by incremental
+catch, size sink concurrency and loader path before function concurrency,
+and choose scheduled batch when freshness allows. Future work: a measured
+scheduled-batch arm, matched loader/engine factorial tests, concurrency
+beyond the account limit of 10, and wider production-like schemas.
 
 \begin{thebibliography}{51}
 \bibitem{r4} Copik, M., Kwasniewski, G., Besta, M., Podstawski, M., \& Hoefler, T. (2021). SeBS: A Serverless Benchmark Suite for Function-as-a-Service Computing. Middleware '21. \url{https://doi.org/10.1145/3464298.3476133}
