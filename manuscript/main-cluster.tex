@@ -99,8 +99,7 @@ cost--latency implications (scheduled batch is modelled for cost only).
 correctness benefit and runtime overhead of row-level validation/quarantine
 measured by ablation, distinguishing semantic errors validation catches from
 errors already rejected at load or by the primary key.
-\item \textbf{Persistent-store idempotency evaluation:} runtime cost and
-duplicate-prevention behaviour of primary-key idempotent loading under reruns, partial-commit recovery, redelivery, and sequential and concurrent delivery, including first delivery into an empty table, through integrated Lambda-to-RDS loading against a shared relational database. This is duplicate suppression for keyed
+\item \textbf{Persistent-store idempotency evaluation:} runtime cost and duplicate-prevention behaviour of primary-key idempotent loading under reruns, partial-commit recovery and redelivery in local tests, and under sequential and concurrent delivery, including first delivery into an empty table, through integrated Lambda-to-RDS loading against a shared relational database. This is duplicate suppression for keyed
 rows, not general exactly-once execution or exactly-once external side
 effects.
 \item \textbf{Workload-dependent economic analysis:} dated regional list
@@ -1054,13 +1053,7 @@ than 512~MB at 500,000 rows only (about 29\% more at 100,000 rows), and 3008~MB 
 lever, before parallelism or platform switching; end-to-end wall time was measured for the shared-store benchmark, but upload/trigger delay in the original benchmark and EC2 boot remain unmeasured. \emph{Correctness} has bounded, measurable prices: validation
 costs 14.6--28.4\% runtime to keep an incremental 0.84\% of semantically invalid
 rows out with auditable reasons and to quarantine schema drift wholesale;
-idempotency costs 6.0--9.6\% on first run to make rerun, redelivery,
-partial-commit recovery, concurrent redelivery after a committed load and
-concurrent first delivery into an empty table (three cycles, 10 parallel
-copies) safe against a shared keyed store, including through the integrated
-Lambda-to-RDS path
-under an account concurrency limit of 10 with throttled asynchronous retries
-eventually succeeding. Neither mechanism should be oversold: load-time parsing
+idempotency costs 6.0--9.6\% on first run and made rerun, redelivery and partial-commit recovery safe in local tests. Against a shared keyed store, it also handled concurrent redelivery after a committed load and concurrent first delivery into an empty table (three cycles, 10 parallel copies), including through the integrated Lambda-to-RDS path under an account concurrency limit of 10, with throttled asynchronous retries eventually succeeding. Neither mechanism should be oversold: load-time parsing
 and the key already stop most bad rows, and atomicity, not idempotency,
 covers single-transaction crashes. \emph{Cost and operations} depend on the
 counterfactual: against an always-on server Lambda wins until tens of
@@ -1122,14 +1115,7 @@ Holding code constant across local, self-terminating EC2 batch and Lambda
 event-triggered batch, with scheduled batch modelled for cost, shows that configuration, correctness mechanisms and
 operating scenario, not platform labels, determine the trade-offs. Lambda
 at 1769~MB is comparable to EC2 latency at 100,000--500,000 rows; validation costs
-14.6--28.4\% to exclude an incremental 0.84\% of invalid rows; keyed idempotency
-costs 6.0--9.6\% and prevents true duplication under rerun, redelivery,
-partial-commit recovery, sequential delivery, concurrent redelivery
-after a committed load and concurrent first delivery into an empty table
-(three cycles of 10 parallel copies, each ending at exactly 96,949 rows,
-zero errors/throttles) through integrated Lambda-to-RDS loading to shared
-MySQL, albeit with severe contention (mean handler duration 45.1~s versus
-about 2.5~s sequentially). Lambda compute is far cheaper than always-on EC2 at
+14.6--28.4\% to exclude an incremental 0.84\% of invalid rows; keyed idempotency costs 6.0--9.6\% on first run. It prevented true duplication under rerun, redelivery and partial-commit recovery in local tests, and under sequential delivery, concurrent redelivery after a committed load and concurrent first delivery into an empty table through integrated Lambda-to-RDS loading to shared MySQL (three empty-table cycles of 10 parallel copies, each ending at exactly 96,949 rows), albeit with severe contention (mean handler duration 45.1~s versus about 2.5~s sequentially). Lambda compute is far cheaper than always-on EC2 at
 small-team volumes on either sink: SQLite-sink compute is
 \$0.000030/run at 100,000 rows and \$0.000138/run at 500,000 rows,
 while RDS-sink compute is about \$0.000067 and \$0.000346 per run
