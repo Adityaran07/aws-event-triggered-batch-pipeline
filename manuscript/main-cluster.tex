@@ -1,4 +1,4 @@
-% Cluster Computing version v18 (30 Dec 2026): sn-jnl iicol two-column,
+% Cluster Computing version v19 (30 Dec 2026): sn-jnl iicol two-column,
 \documentclass[pdflatex,sn-basic,Numbered,iicol]{sn-jnl}
 \usepackage{graphicx}%
 \usepackage{booktabs}%
@@ -594,7 +594,7 @@ only where swept (100,000/500,000 rows).}
 \label{fig:runtime}\end{figure*}
 \subsection{Cost of correctness: validation and idempotency (RQ2)}
 Table~\ref{tab:ablation} and Figure~\ref{fig:overhead} report 15-repetition
-ablations. Final-validator local ablation (30 December 2026, alternating order, $n=15$ per cell) gives median 0.846 vs.\ 0.667~s at 100,000 rows (+26.9\%) and 4.278 vs.\ 3.395~s at 500,000 rows (+26.0\%), with identical loaded/quarantined counts in every repetition. Earlier pre-final-validator ablations gave +14.6\%/+18.3\% locally and +28.4\%/+27.6\% on EC2; Mann--Whitney tests for those blocks are significant after Holm correction with large effects (local Cliff's $\delta=0.83/0.71$; EC2 $\delta=0.88/1.00$). At 10,000 rows local differences
+ablations. Final-validator local ablation (30 December 2026, alternating order, $n=15$ per cell) gives median 0.846 vs.\ 0.667~s at 100,000 rows (+26.9\%) and 4.278 vs.\ 3.395~s at 500,000 rows (+26.0\%), with identical loaded/quarantined counts in every repetition. Recomputed on the final-validator data, Mann--Whitney tests show complete separation at both sizes ($U=225$, Holm $p=6.8\times10^{-6}$ for the two-test final-validator family, Cliff's $\delta=1.00$). Earlier pre-final-validator ablations gave +14.6\%/+18.3\% locally and +28.4\%/+27.6\% on EC2 and are reported only as pre-final context in Table~\ref{tab:pvalues}; they are not the headline validation result. At 10,000 rows local differences
 are non-significant ($\delta\approx0$, shared-VM noise), so no local 10,000-row
 overhead percentage is quoted; EC2, with tight IQRs, shows +13.4\%.
 Idempotency first-run cost is +7.6\%/+6.0\% locally ($\delta=0.63/0.54$,
@@ -666,20 +666,17 @@ their relation to Table~\ref{tab:quarantine}. Rerun median runtime is lower
 with the key locally at 100,000 rows (0.920 vs.\ 0.968~s) and similar on EC2,
 so duplicate suppression is not a rerun latency liability.
 
-Bootstrap 95\% intervals for the primary median differences (full minus
-ablation) and median ratios at 100,000/500,000 rows are: local validation
-$+$0.161~s [0.103, 0.338], ratio 1.146 [1.092, 1.305], and $+$0.768~s
-[0.563, 1.231], ratio 1.183 [1.130, 1.293]; EC2 validation $+$0.218~s
+Bootstrap 95\% intervals (20,000 resamples, seed 42) for the primary median
+differences (full minus ablation) and median ratios at 100,000/500,000 rows
+are: local final-validator validation $+$0.179~s [0.162, 0.200], ratio 1.269
+[1.239, 1.301], and $+$0.884~s [0.821, 0.971], ratio 1.260 [1.240, 1.288];
+EC2 pre-final validation $+$0.218~s
 [0.208, 0.229], ratio 1.284 [1.268, 1.300], and $+$1.056~s [1.036, 1.184],
 ratio 1.276 [1.270, 1.310]; local idempotency $+$0.090~s [0.039, 0.246],
 ratio 1.076 [1.033, 1.211], and $+$0.280~s [0.058, 0.714], ratio 1.060
 [1.012, 1.156]; EC2 idempotency $+$0.081~s [0.074, 0.091], ratio 1.089
 [1.082, 1.101], and $+$0.427~s [0.411, 0.560], ratio 1.096 [1.092,
-1.126]. Every interval excludes zero difference, but local intervals are
-much wider than EC2 intervals, reflecting shared-VM variability
-(full-pipeline IQR about 9--16\% of the median locally versus about
-1--3\% on EC2 at these sizes), so local overhead percentages are
-estimates with materially more uncertainty than the EC2 ones.
+1.126]. Every interval excludes zero difference, but the final-validator local intervals are narrow in this alternating-order block, whereas earlier local blocks showed wider shared-VM variability; EC2 intervals remain pre-final-validator estimates.
 
 \begin{table*}[!tbp]
 \centering
@@ -699,16 +696,18 @@ EC2 pre-final & 500,000 & 4.880 & 3.824 & +27.6\% & 4.453 & +9.6\%\\\bottomrule
 \begin{table*}[!tbp]
 \centering
 \caption{Mann--Whitney U tests, full vs.\ ablation first-run runtime,
-$n=15$ per cell, two-sided; Holm correction within each mode (6 tests).
+$n=15$ per cell, two-sided; Holm correction within each pre-final mode family (6 tests) and within the two-test local final-validator family.
 Cliff's $\delta>0$ means the full pipeline tends to be slower.}
 \label{tab:pvalues}
 \begin{tabular}{@{}llrrrr@{}}\toprule
 Mode & Comparison & Rows & $U$ & $p$ (Holm) & Cliff's $\delta$\\\midrule
 Local & vs.\ no validation & 10,000 & 111 & 1.000 & $-$0.01\\
 Local & vs.\ no idempotency & 10,000 & 105 & 1.000 & $-$0.07\\
-Local & vs.\ no validation & 100,000 & 206 & 0.00069 & 0.83\\
+Local pre-final & vs.\ no validation & 100,000 & 206 & 0.00069 & 0.83\\
+Local final & vs.\ no validation & 100,000 & 225 & $6.8\times10^{-6}$ & 1.00\\
 Local & vs.\ no idempotency & 100,000 & 183 & 0.015 & 0.63\\
-Local & vs.\ no validation & 500,000 & 192 & 0.0053 & 0.71\\
+Local pre-final & vs.\ no validation & 500,000 & 192 & 0.0053 & 0.71\\
+Local final & vs.\ no validation & 500,000 & 225 & $6.8\times10^{-6}$ & 1.00\\
 Local & vs.\ no idempotency & 500,000 & 173 & 0.038 & 0.54\\
 EC2 & vs.\ no validation & 10,000 & 225 & $2.0\times10^{-5}$ & 1.00\\
 EC2 & vs.\ no idempotency & 10,000 & 17 & $8.8\times10^{-5}$ & $-$0.85\\
@@ -720,8 +719,7 @@ EC2 & vs.\ no idempotency & 500,000 & 225 & $2.0\times10^{-5}$ & 1.00\\\bottomru
 
 \begin{figure*}[!tbp]\centering
 \includegraphics[width=0.84\textwidth]{figures/fig3_correctness_overhead.pdf}
-\caption{Validation and idempotency median overhead at 100,000/500,000 rows,
-local and EC2 ($n=15$).}
+\caption{Validation and idempotency median overhead at 100,000/500,000 rows ($n=15$). Local validation is the final validator; EC2 validation and all idempotency bars are pre-final blocks.}
 \label{fig:overhead}\end{figure*}
 
 \begin{table*}[!tbp]
