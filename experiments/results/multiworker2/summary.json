@@ -1,0 +1,3233 @@
+{
+ "config": {
+  "region": "ap-south-1",
+  "lambda_mb": 1769,
+  "rds": "db.t4g.micro",
+  "rows": 100000,
+  "conc": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "repeats": 3,
+  "note25_50": "not run, account limit see account_limit"
+ },
+ "runs": [
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 1,
+   "repeat": 0,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.765,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.728,
+   "max_total_s": 0.728,
+   "files_s": 1.307,
+   "rows_s": 130693,
+   "invocations": [
+    {
+     "wall_s": 0.765,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.42,
+      "copy_s": 0.196,
+      "total_s": 0.728
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 1,
+   "repeat": 1,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.764,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.72,
+   "max_total_s": 0.72,
+   "files_s": 1.309,
+   "rows_s": 130901,
+   "invocations": [
+    {
+     "wall_s": 0.763,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.419,
+      "copy_s": 0.191,
+      "total_s": 0.72
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 1,
+   "repeat": 2,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.767,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.746,
+   "max_total_s": 0.746,
+   "files_s": 1.304,
+   "rows_s": 130371,
+   "invocations": [
+    {
+     "wall_s": 0.767,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.43,
+      "copy_s": 0.204,
+      "total_s": 0.746
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 2,
+   "repeat": 0,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 1.475,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.742,
+   "max_total_s": 0.758,
+   "files_s": 1.356,
+   "rows_s": 135604,
+   "invocations": [
+    {
+     "wall_s": 0.745,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.427,
+      "copy_s": 0.186,
+      "total_s": 0.725
+     }
+    },
+    {
+     "wall_s": 1.472,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.134,
+      "parse_validate_s": 0.38,
+      "copy_s": 0.245,
+      "total_s": 0.758
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 2,
+   "repeat": 1,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 0.861,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.83,
+   "max_total_s": 0.841,
+   "files_s": 2.323,
+   "rows_s": 232318,
+   "invocations": [
+    {
+     "wall_s": 0.86,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.426,
+      "copy_s": 0.303,
+      "total_s": 0.841
+     }
+    },
+    {
+     "wall_s": 0.835,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.113,
+      "parse_validate_s": 0.359,
+      "copy_s": 0.348,
+      "total_s": 0.819
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 2,
+   "repeat": 2,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 0.734,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.694,
+   "max_total_s": 0.701,
+   "files_s": 2.724,
+   "rows_s": 272367,
+   "invocations": [
+    {
+     "wall_s": 0.708,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.385,
+      "copy_s": 0.192,
+      "total_s": 0.688
+     }
+    },
+    {
+     "wall_s": 0.725,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.368,
+      "copy_s": 0.221,
+      "total_s": 0.701
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 0,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.788,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 0.791,
+   "max_total_s": 0.891,
+   "files_s": 2.797,
+   "rows_s": 279716,
+   "invocations": [
+    {
+     "wall_s": 0.747,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.349,
+      "copy_s": 0.25,
+      "total_s": 0.71
+     }
+    },
+    {
+     "wall_s": 0.739,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.378,
+      "copy_s": 0.209,
+      "total_s": 0.698
+     }
+    },
+    {
+     "wall_s": 1.735,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_02.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.134,
+      "parse_validate_s": 0.374,
+      "copy_s": 0.318,
+      "total_s": 0.826
+     }
+    },
+    {
+     "wall_s": 1.752,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_03.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.133,
+      "parse_validate_s": 0.376,
+      "copy_s": 0.322,
+      "total_s": 0.831
+     }
+    },
+    {
+     "wall_s": 1.687,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_04.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.129,
+      "parse_validate_s": 0.439,
+      "copy_s": 0.323,
+      "total_s": 0.891
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 1,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.169,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.118,
+   "max_total_s": 1.145,
+   "files_s": 4.276,
+   "rows_s": 427599,
+   "invocations": [
+    {
+     "wall_s": 1.136,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.113,
+      "parse_validate_s": 0.358,
+      "copy_s": 0.647,
+      "total_s": 1.118
+     }
+    },
+    {
+     "wall_s": 1.097,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.369,
+      "copy_s": 0.592,
+      "total_s": 1.072
+     }
+    },
+    {
+     "wall_s": 1.156,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_12.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.403,
+      "copy_s": 0.623,
+      "total_s": 1.139
+     }
+    },
+    {
+     "wall_s": 1.134,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_13.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.357,
+      "copy_s": 0.649,
+      "total_s": 1.118
+     }
+    },
+    {
+     "wall_s": 1.162,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_14.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.4,
+      "copy_s": 0.633,
+      "total_s": 1.145
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 2,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.117,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.076,
+   "max_total_s": 1.098,
+   "files_s": 4.475,
+   "rows_s": 447460,
+   "invocations": [
+    {
+     "wall_s": 1.101,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.402,
+      "copy_s": 0.569,
+      "total_s": 1.083
+     }
+    },
+    {
+     "wall_s": 1.115,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.416,
+      "copy_s": 0.571,
+      "total_s": 1.098
+     }
+    },
+    {
+     "wall_s": 1.101,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_22.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.37,
+      "copy_s": 0.601,
+      "total_s": 1.082
+     }
+    },
+    {
+     "wall_s": 1.082,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_23.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.358,
+      "copy_s": 0.593,
+      "total_s": 1.064
+     }
+    },
+    {
+     "wall_s": 1.068,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_24.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.365,
+      "copy_s": 0.576,
+      "total_s": 1.053
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 10,
+   "repeat": 0,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.927,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 0.961,
+   "max_total_s": 1.029,
+   "files_s": 5.19,
+   "rows_s": 519049,
+   "invocations": [
+    {
+     "wall_s": 0.979,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.426,
+      "copy_s": 0.423,
+      "total_s": 0.959
+     }
+    },
+    {
+     "wall_s": 1.005,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.365,
+      "copy_s": 0.508,
+      "total_s": 0.985
+     }
+    },
+    {
+     "wall_s": 0.991,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_02.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.367,
+      "copy_s": 0.485,
+      "total_s": 0.964
+     }
+    },
+    {
+     "wall_s": 1.0,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_03.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.39,
+      "copy_s": 0.478,
+      "total_s": 0.979
+     }
+    },
+    {
+     "wall_s": 0.987,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_04.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.367,
+      "copy_s": 0.485,
+      "total_s": 0.964
+     }
+    },
+    {
+     "wall_s": 1.855,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_05.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.383,
+      "copy_s": 0.383,
+      "total_s": 0.878
+     }
+    },
+    {
+     "wall_s": 1.65,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_06.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.129,
+      "parse_validate_s": 0.444,
+      "copy_s": 0.415,
+      "total_s": 0.988
+     }
+    },
+    {
+     "wall_s": 1.774,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_07.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.135,
+      "parse_validate_s": 0.384,
+      "copy_s": 0.511,
+      "total_s": 1.029
+     }
+    },
+    {
+     "wall_s": 1.913,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_08.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.135,
+      "parse_validate_s": 0.375,
+      "copy_s": 0.333,
+      "total_s": 0.842
+     }
+    },
+    {
+     "wall_s": 1.757,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_09.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.134,
+      "parse_validate_s": 0.381,
+      "copy_s": 0.504,
+      "total_s": 1.019
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 10,
+   "repeat": 1,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.727,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 1.631,
+   "max_total_s": 1.705,
+   "files_s": 5.79,
+   "rows_s": 579036,
+   "invocations": [
+    {
+     "wall_s": 1.726,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.113,
+      "parse_validate_s": 0.386,
+      "copy_s": 1.206,
+      "total_s": 1.705
+     }
+    },
+    {
+     "wall_s": 1.659,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.122,
+      "parse_validate_s": 0.364,
+      "copy_s": 1.158,
+      "total_s": 1.645
+     }
+    },
+    {
+     "wall_s": 1.69,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_12.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.42,
+      "copy_s": 1.135,
+      "total_s": 1.667
+     }
+    },
+    {
+     "wall_s": 1.691,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_13.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.113,
+      "parse_validate_s": 0.372,
+      "copy_s": 1.183,
+      "total_s": 1.668
+     }
+    },
+    {
+     "wall_s": 1.708,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_14.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.392,
+      "copy_s": 1.191,
+      "total_s": 1.694
+     }
+    },
+    {
+     "wall_s": 1.686,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_15.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.402,
+      "copy_s": 1.153,
+      "total_s": 1.666
+     }
+    },
+    {
+     "wall_s": 1.678,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_16.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.366,
+      "copy_s": 1.176,
+      "total_s": 1.654
+     }
+    },
+    {
+     "wall_s": 1.544,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_17.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.361,
+      "copy_s": 1.054,
+      "total_s": 1.527
+     }
+    },
+    {
+     "wall_s": 1.404,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_18.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.342,
+      "copy_s": 0.934,
+      "total_s": 1.388
+     }
+    },
+    {
+     "wall_s": 1.711,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_19.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.132,
+      "parse_validate_s": 0.433,
+      "copy_s": 1.127,
+      "total_s": 1.692
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "wide",
+   "concurrency": 10,
+   "repeat": 2,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.736,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 1.614,
+   "max_total_s": 1.704,
+   "files_s": 5.761,
+   "rows_s": 576135,
+   "invocations": [
+    {
+     "wall_s": 1.6,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.351,
+      "copy_s": 1.12,
+      "total_s": 1.583
+     }
+    },
+    {
+     "wall_s": 1.682,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.113,
+      "parse_validate_s": 0.416,
+      "copy_s": 1.134,
+      "total_s": 1.663
+     }
+    },
+    {
+     "wall_s": 1.523,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_22.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.401,
+      "copy_s": 0.992,
+      "total_s": 1.504
+     }
+    },
+    {
+     "wall_s": 1.679,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_23.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.446,
+      "copy_s": 1.1,
+      "total_s": 1.658
+     }
+    },
+    {
+     "wall_s": 1.681,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_24.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.361,
+      "copy_s": 1.191,
+      "total_s": 1.664
+     }
+    },
+    {
+     "wall_s": 1.675,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_25.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.352,
+      "copy_s": 1.192,
+      "total_s": 1.656
+     }
+    },
+    {
+     "wall_s": 1.591,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_26.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.382,
+      "copy_s": 1.08,
+      "total_s": 1.573
+     }
+    },
+    {
+     "wall_s": 1.59,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_27.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.343,
+      "copy_s": 1.114,
+      "total_s": 1.569
+     }
+    },
+    {
+     "wall_s": 1.723,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_28.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.365,
+      "copy_s": 1.227,
+      "total_s": 1.704
+     }
+    },
+    {
+     "wall_s": 1.582,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_29.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.363,
+      "copy_s": 1.09,
+      "total_s": 1.565
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 1,
+   "repeat": 0,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.715,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.693,
+   "max_total_s": 0.693,
+   "files_s": 1.399,
+   "rows_s": 139876,
+   "invocations": [
+    {
+     "wall_s": 0.715,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.373,
+      "copy_s": 0.208,
+      "total_s": 0.693
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 1,
+   "repeat": 1,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.782,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.765,
+   "max_total_s": 0.765,
+   "files_s": 1.279,
+   "rows_s": 127861,
+   "invocations": [
+    {
+     "wall_s": 0.782,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.361,
+      "copy_s": 0.293,
+      "total_s": 0.765
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 1,
+   "repeat": 2,
+   "validator": true,
+   "files": 1,
+   "distinct_files": 1,
+   "wall_s": 0.696,
+   "rows": 100000,
+   "loaded_db_rows": 99900,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 100,
+   "errors": [],
+   "mean_total_s": 0.674,
+   "max_total_s": 0.674,
+   "files_s": 1.437,
+   "rows_s": 143747,
+   "invocations": [
+    {
+     "wall_s": 0.695,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.354,
+      "copy_s": 0.208,
+      "total_s": 0.674
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 2,
+   "repeat": 0,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 0.721,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.686,
+   "max_total_s": 0.697,
+   "files_s": 2.774,
+   "rows_s": 277406,
+   "invocations": [
+    {
+     "wall_s": 0.72,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.362,
+      "copy_s": 0.222,
+      "total_s": 0.697
+     }
+    },
+    {
+     "wall_s": 0.695,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.34,
+      "copy_s": 0.223,
+      "total_s": 0.676
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 2,
+   "repeat": 1,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 0.694,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.669,
+   "max_total_s": 0.672,
+   "files_s": 2.883,
+   "rows_s": 288262,
+   "invocations": [
+    {
+     "wall_s": 0.693,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.335,
+      "copy_s": 0.225,
+      "total_s": 0.672
+     }
+    },
+    {
+     "wall_s": 0.686,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.355,
+      "copy_s": 0.2,
+      "total_s": 0.667
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 2,
+   "repeat": 2,
+   "validator": true,
+   "files": 2,
+   "distinct_files": 2,
+   "wall_s": 0.805,
+   "rows": 200000,
+   "loaded_db_rows": 199800,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 200,
+   "errors": [],
+   "mean_total_s": 0.73,
+   "max_total_s": 0.784,
+   "files_s": 2.485,
+   "rows_s": 248543,
+   "invocations": [
+    {
+     "wall_s": 0.804,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.35,
+      "copy_s": 0.323,
+      "total_s": 0.784
+     }
+    },
+    {
+     "wall_s": 0.693,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.341,
+      "copy_s": 0.222,
+      "total_s": 0.675
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 0,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.02,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 0.944,
+   "max_total_s": 0.996,
+   "files_s": 4.9,
+   "rows_s": 489978,
+   "invocations": [
+    {
+     "wall_s": 0.878,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.34,
+      "copy_s": 0.406,
+      "total_s": 0.858
+     }
+    },
+    {
+     "wall_s": 1.018,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.122,
+      "parse_validate_s": 0.425,
+      "copy_s": 0.449,
+      "total_s": 0.996
+     }
+    },
+    {
+     "wall_s": 0.93,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_02.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.349,
+      "copy_s": 0.457,
+      "total_s": 0.918
+     }
+    },
+    {
+     "wall_s": 0.977,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_03.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.125,
+      "parse_validate_s": 0.359,
+      "copy_s": 0.471,
+      "total_s": 0.955
+     }
+    },
+    {
+     "wall_s": 1.011,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_04.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.122,
+      "parse_validate_s": 0.434,
+      "copy_s": 0.437,
+      "total_s": 0.994
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 1,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.103,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.043,
+   "max_total_s": 1.076,
+   "files_s": 4.531,
+   "rows_s": 453123,
+   "invocations": [
+    {
+     "wall_s": 1.092,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.393,
+      "copy_s": 0.569,
+      "total_s": 1.074
+     }
+    },
+    {
+     "wall_s": 1.09,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.381,
+      "copy_s": 0.578,
+      "total_s": 1.07
+     }
+    },
+    {
+     "wall_s": 0.942,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_12.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.342,
+      "copy_s": 0.469,
+      "total_s": 0.922
+     }
+    },
+    {
+     "wall_s": 1.095,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_13.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.348,
+      "copy_s": 0.616,
+      "total_s": 1.075
+     }
+    },
+    {
+     "wall_s": 1.095,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_14.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.347,
+      "copy_s": 0.617,
+      "total_s": 1.076
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 2,
+   "validator": true,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.043,
+   "rows": 500000,
+   "loaded_db_rows": 499500,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 0.976,
+   "max_total_s": 1.018,
+   "files_s": 4.793,
+   "rows_s": 479344,
+   "invocations": [
+    {
+     "wall_s": 0.95,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.336,
+      "copy_s": 0.48,
+      "total_s": 0.928
+     }
+    },
+    {
+     "wall_s": 1.029,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.111,
+      "parse_validate_s": 0.427,
+      "copy_s": 0.471,
+      "total_s": 1.009
+     }
+    },
+    {
+     "wall_s": 0.963,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_22.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.359,
+      "copy_s": 0.475,
+      "total_s": 0.946
+     }
+    },
+    {
+     "wall_s": 1.037,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_23.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.413,
+      "copy_s": 0.493,
+      "total_s": 1.018
+     }
+    },
+    {
+     "wall_s": 0.997,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_24.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.111,
+      "parse_validate_s": 0.351,
+      "copy_s": 0.516,
+      "total_s": 0.979
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 10,
+   "repeat": 0,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.812,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 1.687,
+   "max_total_s": 1.781,
+   "files_s": 5.518,
+   "rows_s": 551804,
+   "invocations": [
+    {
+     "wall_s": 1.672,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_00.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.386,
+      "copy_s": 1.162,
+      "total_s": 1.659
+     }
+    },
+    {
+     "wall_s": 1.784,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_01.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.389,
+      "copy_s": 1.267,
+      "total_s": 1.767
+     }
+    },
+    {
+     "wall_s": 1.376,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_02.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.339,
+      "copy_s": 0.906,
+      "total_s": 1.357
+     }
+    },
+    {
+     "wall_s": 1.71,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_03.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.34,
+      "copy_s": 1.238,
+      "total_s": 1.689
+     }
+    },
+    {
+     "wall_s": 1.758,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_04.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.338,
+      "copy_s": 1.292,
+      "total_s": 1.741
+     }
+    },
+    {
+     "wall_s": 1.707,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_05.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.126,
+      "parse_validate_s": 0.362,
+      "copy_s": 1.199,
+      "total_s": 1.687
+     }
+    },
+    {
+     "wall_s": 1.802,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_06.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.124,
+      "parse_validate_s": 0.388,
+      "copy_s": 1.268,
+      "total_s": 1.781
+     }
+    },
+    {
+     "wall_s": 1.777,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_07.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.128,
+      "parse_validate_s": 0.407,
+      "copy_s": 1.212,
+      "total_s": 1.748
+     }
+    },
+    {
+     "wall_s": 1.767,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_08.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.128,
+      "parse_validate_s": 0.369,
+      "copy_s": 1.251,
+      "total_s": 1.748
+     }
+    },
+    {
+     "wall_s": 1.708,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_09.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.125,
+      "parse_validate_s": 0.354,
+      "copy_s": 1.209,
+      "total_s": 1.688
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 10,
+   "repeat": 1,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.688,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 1.622,
+   "max_total_s": 1.666,
+   "files_s": 5.923,
+   "rows_s": 592268,
+   "invocations": [
+    {
+     "wall_s": 1.678,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_10.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.389,
+      "copy_s": 1.16,
+      "total_s": 1.661
+     }
+    },
+    {
+     "wall_s": 1.669,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_11.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.385,
+      "copy_s": 1.157,
+      "total_s": 1.655
+     }
+    },
+    {
+     "wall_s": 1.645,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_12.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.345,
+      "copy_s": 1.169,
+      "total_s": 1.626
+     }
+    },
+    {
+     "wall_s": 1.678,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_13.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.114,
+      "parse_validate_s": 0.394,
+      "copy_s": 1.159,
+      "total_s": 1.666
+     }
+    },
+    {
+     "wall_s": 1.559,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_14.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.351,
+      "copy_s": 1.078,
+      "total_s": 1.54
+     }
+    },
+    {
+     "wall_s": 1.667,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_15.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.335,
+      "copy_s": 1.201,
+      "total_s": 1.648
+     }
+    },
+    {
+     "wall_s": 1.483,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_16.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.339,
+      "copy_s": 1.014,
+      "total_s": 1.464
+     }
+    },
+    {
+     "wall_s": 1.669,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_17.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.344,
+      "copy_s": 1.193,
+      "total_s": 1.649
+     }
+    },
+    {
+     "wall_s": 1.67,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_18.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.391,
+      "copy_s": 1.151,
+      "total_s": 1.653
+     }
+    },
+    {
+     "wall_s": 1.674,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_19.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.342,
+      "copy_s": 1.208,
+      "total_s": 1.662
+     }
+    }
+   ]
+  },
+  {
+   "kind": "lambda",
+   "workload": "skewed",
+   "concurrency": 10,
+   "repeat": 2,
+   "validator": true,
+   "files": 10,
+   "distinct_files": 10,
+   "wall_s": 1.971,
+   "rows": 1000000,
+   "loaded_db_rows": 999000,
+   "invalid_loaded_db": 0,
+   "invalid_seen": 1000,
+   "errors": [],
+   "mean_total_s": 1.889,
+   "max_total_s": 1.945,
+   "files_s": 5.072,
+   "rows_s": 507240,
+   "invocations": [
+    {
+     "wall_s": 1.946,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_20.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.341,
+      "copy_s": 1.474,
+      "total_s": 1.927
+     }
+    },
+    {
+     "wall_s": 1.969,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_21.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.111,
+      "parse_validate_s": 0.404,
+      "copy_s": 1.429,
+      "total_s": 1.945
+     }
+    },
+    {
+     "wall_s": 1.947,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_22.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.369,
+      "copy_s": 1.447,
+      "total_s": 1.929
+     }
+    },
+    {
+     "wall_s": 1.949,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_23.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.111,
+      "parse_validate_s": 0.377,
+      "copy_s": 1.444,
+      "total_s": 1.932
+     }
+    },
+    {
+     "wall_s": 1.892,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_24.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.339,
+      "copy_s": 1.424,
+      "total_s": 1.875
+     }
+    },
+    {
+     "wall_s": 1.9,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_25.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.333,
+      "copy_s": 1.434,
+      "total_s": 1.878
+     }
+    },
+    {
+     "wall_s": 1.942,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_26.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.371,
+      "copy_s": 1.438,
+      "total_s": 1.922
+     }
+    },
+    {
+     "wall_s": 1.843,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_27.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.339,
+      "copy_s": 1.371,
+      "total_s": 1.822
+     }
+    },
+    {
+     "wall_s": 1.756,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_28.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.338,
+      "copy_s": 1.285,
+      "total_s": 1.735
+     }
+    },
+    {
+     "wall_s": 1.947,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_29.csv",
+      "rows": 100000,
+      "valid_loaded": 99900,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.334,
+      "copy_s": 1.482,
+      "total_s": 1.928
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 0,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.197,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.137,
+   "max_total_s": 1.176,
+   "files_s": 4.178,
+   "rows_s": 417795,
+   "invocations": [
+    {
+     "wall_s": 1.157,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_00.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.377,
+      "copy_s": 0.65,
+      "total_s": 1.139
+     }
+    },
+    {
+     "wall_s": 1.069,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_01.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.35,
+      "copy_s": 0.59,
+      "total_s": 1.052
+     }
+    },
+    {
+     "wall_s": 1.183,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_02.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.111,
+      "parse_validate_s": 0.399,
+      "copy_s": 0.655,
+      "total_s": 1.165
+     }
+    },
+    {
+     "wall_s": 1.191,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_03.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.388,
+      "copy_s": 0.676,
+      "total_s": 1.176
+     }
+    },
+    {
+     "wall_s": 1.174,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_04.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.385,
+      "copy_s": 0.658,
+      "total_s": 1.155
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 1,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.582,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.5,
+   "max_total_s": 1.56,
+   "files_s": 3.16,
+   "rows_s": 316018,
+   "invocations": [
+    {
+     "wall_s": 1.539,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_10.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.378,
+      "copy_s": 1.03,
+      "total_s": 1.52
+     }
+    },
+    {
+     "wall_s": 1.58,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_11.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.381,
+      "copy_s": 1.067,
+      "total_s": 1.56
+     }
+    },
+    {
+     "wall_s": 1.541,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_12.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.375,
+      "copy_s": 1.038,
+      "total_s": 1.525
+     }
+    },
+    {
+     "wall_s": 1.576,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_13.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.39,
+      "copy_s": 1.057,
+      "total_s": 1.558
+     }
+    },
+    {
+     "wall_s": 1.355,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_14.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.337,
+      "copy_s": 0.89,
+      "total_s": 1.339
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "wide",
+   "concurrency": 5,
+   "repeat": 2,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.086,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.042,
+   "max_total_s": 1.066,
+   "files_s": 4.602,
+   "rows_s": 460243,
+   "invocations": [
+    {
+     "wall_s": 1.084,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_20.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.39,
+      "copy_s": 0.563,
+      "total_s": 1.065
+     }
+    },
+    {
+     "wall_s": 1.083,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_21.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.385,
+      "copy_s": 0.569,
+      "total_s": 1.066
+     }
+    },
+    {
+     "wall_s": 0.999,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_22.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.38,
+      "copy_s": 0.491,
+      "total_s": 0.982
+     }
+    },
+    {
+     "wall_s": 1.052,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_23.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.343,
+      "copy_s": 0.579,
+      "total_s": 1.034
+     }
+    },
+    {
+     "wall_s": 1.079,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/wide_24.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9942085,
+      "download_s": 0.112,
+      "parse_validate_s": 0.405,
+      "copy_s": 0.546,
+      "total_s": 1.064
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 0,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.22,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.136,
+   "max_total_s": 1.2,
+   "files_s": 4.097,
+   "rows_s": 409687,
+   "invocations": [
+    {
+     "wall_s": 1.16,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_00.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.387,
+      "copy_s": 0.641,
+      "total_s": 1.14
+     }
+    },
+    {
+     "wall_s": 1.218,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_01.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.406,
+      "copy_s": 0.683,
+      "total_s": 1.2
+     }
+    },
+    {
+     "wall_s": 1.009,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_02.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.338,
+      "copy_s": 0.537,
+      "total_s": 0.986
+     }
+    },
+    {
+     "wall_s": 1.208,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_03.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.371,
+      "copy_s": 0.686,
+      "total_s": 1.168
+     }
+    },
+    {
+     "wall_s": 1.206,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_04.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.111,
+      "parse_validate_s": 0.385,
+      "copy_s": 0.691,
+      "total_s": 1.187
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 1,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.175,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.119,
+   "max_total_s": 1.153,
+   "files_s": 4.257,
+   "rows_s": 425693,
+   "invocations": [
+    {
+     "wall_s": 1.174,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_10.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9938385,
+      "download_s": 0.112,
+      "parse_validate_s": 0.387,
+      "copy_s": 0.654,
+      "total_s": 1.153
+     }
+    },
+    {
+     "wall_s": 1.171,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_11.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.374,
+      "copy_s": 0.664,
+      "total_s": 1.15
+     }
+    },
+    {
+     "wall_s": 1.157,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_12.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.374,
+      "copy_s": 0.658,
+      "total_s": 1.143
+     }
+    },
+    {
+     "wall_s": 1.136,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_13.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.111,
+      "parse_validate_s": 0.379,
+      "copy_s": 0.625,
+      "total_s": 1.116
+     }
+    },
+    {
+     "wall_s": 1.058,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_14.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939185,
+      "download_s": 0.112,
+      "parse_validate_s": 0.336,
+      "copy_s": 0.583,
+      "total_s": 1.031
+     }
+    }
+   ]
+  },
+  {
+   "kind": "validator_off",
+   "workload": "skewed",
+   "concurrency": 5,
+   "repeat": 2,
+   "validator": false,
+   "files": 5,
+   "distinct_files": 5,
+   "wall_s": 1.185,
+   "rows": 500000,
+   "loaded_db_rows": 500000,
+   "invalid_loaded_db": 500,
+   "invalid_seen": 500,
+   "errors": [],
+   "mean_total_s": 1.104,
+   "max_total_s": 1.167,
+   "files_s": 4.218,
+   "rows_s": 421784,
+   "invocations": [
+    {
+     "wall_s": 1.185,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_20.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.382,
+      "copy_s": 0.673,
+      "total_s": 1.167
+     }
+    },
+    {
+     "wall_s": 1.182,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_21.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.38,
+      "copy_s": 0.671,
+      "total_s": 1.164
+     }
+    },
+    {
+     "wall_s": 0.942,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_22.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.111,
+      "parse_validate_s": 0.333,
+      "copy_s": 0.476,
+      "total_s": 0.92
+     }
+    },
+    {
+     "wall_s": 1.139,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_23.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.394,
+      "copy_s": 0.616,
+      "total_s": 1.122
+     }
+    },
+    {
+     "wall_s": 1.163,
+     "status": 200,
+     "fn_error": null,
+     "result": {
+      "key": "raw/multiworker2/skewed_24.csv",
+      "rows": 100000,
+      "valid_loaded": 100000,
+      "invalid": 100,
+      "bytes": 9939985,
+      "download_s": 0.112,
+      "parse_validate_s": 0.385,
+      "copy_s": 0.649,
+      "total_s": 1.146
+     }
+    }
+   ]
+  }
+ ],
+ "ec2_runs": [
+  {
+   "workload": "wide",
+   "workers": 1,
+   "repeat": 0,
+   "files": 6,
+   "wall_s": 3.994,
+   "rows": 600000,
+   "loaded_db_rows": 599400,
+   "rows_s": 150229,
+   "details": [
+    {
+     "key": "raw/multiworker2/wide_00.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.114,
+     "parse_validate_s": 0.359,
+     "copy_s": 0.197,
+     "total_s": 0.67
+    },
+    {
+     "key": "raw/multiworker2/wide_01.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.113,
+     "parse_validate_s": 0.368,
+     "copy_s": 0.185,
+     "total_s": 0.667
+    },
+    {
+     "key": "raw/multiworker2/wide_02.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.109,
+     "parse_validate_s": 0.364,
+     "copy_s": 0.183,
+     "total_s": 0.656
+    },
+    {
+     "key": "raw/multiworker2/wide_03.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.109,
+     "parse_validate_s": 0.364,
+     "copy_s": 0.215,
+     "total_s": 0.687
+    },
+    {
+     "key": "raw/multiworker2/wide_04.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.109,
+     "parse_validate_s": 0.358,
+     "copy_s": 0.196,
+     "total_s": 0.663
+    },
+    {
+     "key": "raw/multiworker2/wide_05.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.109,
+     "parse_validate_s": 0.351,
+     "copy_s": 0.188,
+     "total_s": 0.647
+    }
+   ]
+  },
+  {
+   "workload": "wide",
+   "workers": 3,
+   "repeat": 0,
+   "files": 6,
+   "wall_s": 46.762,
+   "rows": 600000,
+   "loaded_db_rows": 599400,
+   "rows_s": 12831,
+   "details": [
+    {
+     "key": "raw/multiworker2/wide_06.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.108,
+     "parse_validate_s": 0.422,
+     "copy_s": 0.185,
+     "total_s": 0.716
+    },
+    {
+     "key": "raw/multiworker2/wide_07.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9942085,
+     "download_s": 0.109,
+     "parse_validate_s": 0.357,
+     "copy_s": 0.379,
+     "total_s": 0.844
+    }
+   ],
+   "worker_details": [
+    {
+     "worker": 1,
+     "files": [
+      {
+       "key": "raw/multiworker2/wide_08.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9942085,
+       "download_s": 0.114,
+       "parse_validate_s": 0.357,
+       "copy_s": 0.224,
+       "total_s": 0.694
+      },
+      {
+       "key": "raw/multiworker2/wide_09.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9942085,
+       "download_s": 0.113,
+       "parse_validate_s": 0.359,
+       "copy_s": 0.194,
+       "total_s": 0.665
+      }
+     ]
+    },
+    {
+     "worker": 2,
+     "files": [
+      {
+       "key": "raw/multiworker2/wide_10.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9942085,
+       "download_s": 0.113,
+       "parse_validate_s": 0.36,
+       "copy_s": 0.196,
+       "total_s": 0.67
+      },
+      {
+       "key": "raw/multiworker2/wide_11.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9942085,
+       "download_s": 0.113,
+       "parse_validate_s": 0.361,
+       "copy_s": 0.179,
+       "total_s": 0.653
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "workload": "skewed",
+   "workers": 1,
+   "repeat": 0,
+   "files": 6,
+   "wall_s": 4.06,
+   "rows": 600000,
+   "loaded_db_rows": 599400,
+   "rows_s": 147777,
+   "details": [
+    {
+     "key": "raw/multiworker2/skewed_00.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.357,
+     "copy_s": 0.195,
+     "total_s": 0.661
+    },
+    {
+     "key": "raw/multiworker2/skewed_01.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.348,
+     "copy_s": 0.217,
+     "total_s": 0.674
+    },
+    {
+     "key": "raw/multiworker2/skewed_02.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.108,
+     "parse_validate_s": 0.347,
+     "copy_s": 0.224,
+     "total_s": 0.68
+    },
+    {
+     "key": "raw/multiworker2/skewed_03.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.346,
+     "copy_s": 0.179,
+     "total_s": 0.633
+    },
+    {
+     "key": "raw/multiworker2/skewed_04.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.346,
+     "copy_s": 0.194,
+     "total_s": 0.648
+    },
+    {
+     "key": "raw/multiworker2/skewed_05.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.36,
+     "copy_s": 0.295,
+     "total_s": 0.763
+    }
+   ]
+  },
+  {
+   "workload": "skewed",
+   "workers": 3,
+   "repeat": 0,
+   "files": 6,
+   "wall_s": 11.362,
+   "rows": 600000,
+   "loaded_db_rows": 599400,
+   "rows_s": 52807,
+   "details": [
+    {
+     "key": "raw/multiworker2/skewed_06.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.108,
+     "parse_validate_s": 0.347,
+     "copy_s": 0.18,
+     "total_s": 0.635
+    },
+    {
+     "key": "raw/multiworker2/skewed_07.csv",
+     "rows": 100000,
+     "valid_loaded": 99900,
+     "invalid": 100,
+     "bytes": 9938385,
+     "download_s": 0.109,
+     "parse_validate_s": 0.349,
+     "copy_s": 0.19,
+     "total_s": 0.648
+    }
+   ],
+   "worker_details": [
+    {
+     "worker": 1,
+     "files": [
+      {
+       "key": "raw/multiworker2/skewed_08.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9938385,
+       "download_s": 0.11,
+       "parse_validate_s": 0.357,
+       "copy_s": 0.198,
+       "total_s": 0.665
+      },
+      {
+       "key": "raw/multiworker2/skewed_09.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9938385,
+       "download_s": 0.109,
+       "parse_validate_s": 0.353,
+       "copy_s": 0.187,
+       "total_s": 0.649
+      }
+     ]
+    },
+    {
+     "worker": 2,
+     "files": [
+      {
+       "key": "raw/multiworker2/skewed_10.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9938385,
+       "download_s": 0.108,
+       "parse_validate_s": 0.354,
+       "copy_s": 0.183,
+       "total_s": 0.645
+      },
+      {
+       "key": "raw/multiworker2/skewed_11.csv",
+       "rows": 100000,
+       "valid_loaded": 99900,
+       "invalid": 100,
+       "bytes": 9939185,
+       "download_s": 0.109,
+       "parse_validate_s": 0.353,
+       "copy_s": 0.188,
+       "total_s": 0.649
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "account_limit": {
+  "ResponseMetadata": {
+   "RequestId": "94306d33-61c8-4905-b8b1-df51aa128353",
+   "HTTPStatusCode": 200,
+   "HTTPHeaders": {
+    "date": "Wed, 30 Dec 2026 04:48:41 GMT",
+    "content-type": "application/json",
+    "content-length": "413",
+    "connection": "keep-alive",
+    "x-amzn-requestid": "94306d33-61c8-4905-b8b1-df51aa128353"
+   },
+   "RetryAttempts": 0
+  },
+  "AccountLimit": {
+   "TotalCodeSize": 322122547200,
+   "CodeSizeUnzipped": 262144000,
+   "CodeSizeZipped": 52428800,
+   "ConcurrentExecutions": 10,
+   "UnreservedConcurrentExecutions": 10
+  },
+  "AccountUsage": {
+   "TotalCodeSize": 0,
+   "FunctionCount": 0
+  }
+ },
+ "rds_endpoint": "REDACTED.rds.amazonaws.com",
+ "cleanup_verify": {
+  "ec2_active_incl_controller": [
+   "i-0b5a955ee3dbd7699"
+  ],
+  "ec2_workers_active": [],
+  "lambda_functions": [],
+  "rds": [],
+  "sgs": [
+   "launch-wizard-1",
+   "launch-wizard-2"
+  ],
+  "raw_objects": 0
+ }
+}
