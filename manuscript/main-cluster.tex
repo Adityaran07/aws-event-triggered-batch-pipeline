@@ -1,4 +1,4 @@
-% Cluster Computing version v19 (30 Dec 2026): sn-jnl iicol two-column,
+% Cluster Computing version v20 (30 Dec 2026): sn-jnl iicol two-column,
 \documentclass[pdflatex,sn-basic,Numbered,iicol]{sn-jnl}
 \usepackage{graphicx}%
 \usepackage{booktabs}%
@@ -19,7 +19,7 @@
 
 \affil[2]{\orgname{IIIT Bhopal}, \orgaddress{\city{Bhopal}, \country{India}}}
 
-\abstract{We compare cloud file ingestion on AWS Lambda, an EC2 virtual machine and a local machine, using one Python pipeline with validation and idempotent loading. Reliability means tested duplicate prevention/recovery, not exactly-once execution. Using SQLite, 1769 MB Lambda processed 500,000 synthetic rows in 4.504 s comparable to EC2 at 4.880 s. For 100,000--500,000 rows, final-validator local ablation added 26.0--26.9\% runtime and idempotent loading 6.0--9.6\%. Concurrent duplicate delivery into shared MySQL created no duplicates, although ten simultaneous first deliveries sharply increased handler duration. With the shared RDS sink, median Lambda runtime was 2.322 s at 100,000 rows and 11.994 s at 500,000 rows. Distinct-file scaling (wide/skewed, concurrency 1--10) reached 4.41/3.94$\times$ throughput at concurrency 10 (efficiency 0.44/0.39) with a PostgreSQL bulk-COPY loader, unlike the MySQL \texttt{executemany} tests. SQLite-sink break-evens are 59,074 monthly 500,000-row runs against always-on EC2 and 2,428 against modelled scheduled EC2.}
+\abstract{We compare cloud file ingestion on AWS Lambda, an EC2 virtual machine and a local machine, using one Python pipeline with validation and idempotent loading. Reliability means tested duplicate prevention/recovery, not exactly-once execution. Using SQLite, 1769 MB Lambda processed 500,000 synthetic rows in 4.504 s comparable to EC2 at 4.880 s. For 100,000--500,000 rows, final-validator local ablation added 26.0--26.9\% runtime and idempotent loading 6.0--9.6\%. Concurrent duplicate delivery into shared MySQL created no duplicates, although ten simultaneous first deliveries sharply increased handler duration. With the shared RDS sink, median handler runtime was 2.322/11.994 s and median end-to-end wall time 3.316/15.525 s at 100,000/500,000 rows. Distinct-file scaling (wide/skewed, concurrency 1--10) reached 4.41/3.94$\times$ throughput at concurrency 10 (efficiency 0.44/0.39) with a PostgreSQL bulk-COPY loader, unlike the MySQL \texttt{executemany} tests. Compute-only SQLite-sink break-evens are 59,074 monthly 500,000-row runs against always-on EC2 and 2,428 against modelled scheduled EC2 (1 h/day), not full RDS-architecture costs.}
 
 \keywords{cloud data pipelines, serverless computing, AWS Lambda, data quality, idempotency, cost modelling}
 
@@ -594,7 +594,7 @@ only where swept (100,000/500,000 rows).}
 \label{fig:runtime}\end{figure*}
 \subsection{Cost of correctness: validation and idempotency (RQ2)}
 Table~\ref{tab:ablation} and Figure~\ref{fig:overhead} report 15-repetition
-ablations. Final-validator local ablation (30 December 2026, alternating order, $n=15$ per cell) gives median 0.846 vs.\ 0.667~s at 100,000 rows (+26.9\%) and 4.278 vs.\ 3.395~s at 500,000 rows (+26.0\%), with identical loaded/quarantined counts in every repetition. Recomputed on the final-validator data, Mann--Whitney tests show complete separation at both sizes ($U=225$, Holm $p=6.8\times10^{-6}$ for the two-test final-validator family, Cliff's $\delta=1.00$). Earlier pre-final-validator ablations gave +14.6\%/+18.3\% locally and +28.4\%/+27.6\% on EC2 and are reported only as pre-final context in Table~\ref{tab:pvalues}; they are not the headline validation result. At 10,000 rows local differences
+ablations. Final-validator local ablation (30 December 2026, alternating order, $n=15$ per cell) gives median 0.846 vs.\ 0.667~s at 100,000 rows (+26.9\%) and 4.278 vs.\ 3.395~s at 500,000 rows (+26.0\%), with identical loaded/quarantined counts in every repetition. Recomputed on the final-validator data, Mann--Whitney tests (SciPy, two-sided, exact method; no ties) show complete separation at both sizes ($U=225$, unadjusted exact $p=1.29\times10^{-8}$ at each size, Holm $p=2.58\times10^{-8}$ for the two-test final-validator family, Cliff's $\delta=1.00$; the asymptotic approximation would give Holm $p\approx6.8\times10^{-6}$ and is not used for these rows). Earlier pre-final-validator ablations gave +14.6\%/+18.3\% locally and +28.4\%/+27.6\% on EC2 and are reported only as pre-final context in Table~\ref{tab:pvalues}; they are not the headline validation result. At 10,000 rows local differences
 are non-significant ($\delta\approx0$, shared-VM noise), so no local 10,000-row
 overhead percentage is quoted; EC2, with tight IQRs, shows +13.4\%.
 Idempotency first-run cost is +7.6\%/+6.0\% locally ($\delta=0.63/0.54$,
@@ -696,7 +696,7 @@ EC2 pre-final & 500,000 & 4.880 & 3.824 & +27.6\% & 4.453 & +9.6\%\\\bottomrule
 \begin{table*}[!tbp]
 \centering
 \caption{Mann--Whitney U tests, full vs.\ ablation first-run runtime,
-$n=15$ per cell, two-sided; Holm correction within each pre-final mode family (6 tests) and within the two-test local final-validator family.
+$n=15$ per cell, two-sided; Holm correction within each pre-final mode family (6 tests, asymptotic) and within the two-test local final-validator family (exact, two-sided, no ties; unadjusted exact $p=1.29\times10^{-8}$ for both final rows).
 Cliff's $\delta>0$ means the full pipeline tends to be slower.}
 \label{tab:pvalues}
 \begin{tabular}{@{}llrrrr@{}}\toprule
@@ -704,10 +704,10 @@ Mode & Comparison & Rows & $U$ & $p$ (Holm) & Cliff's $\delta$\\\midrule
 Local & vs.\ no validation & 10,000 & 111 & 1.000 & $-$0.01\\
 Local & vs.\ no idempotency & 10,000 & 105 & 1.000 & $-$0.07\\
 Local pre-final & vs.\ no validation & 100,000 & 206 & 0.00069 & 0.83\\
-Local final & vs.\ no validation & 100,000 & 225 & $6.8\times10^{-6}$ & 1.00\\
+Local final & vs.\ no validation & 100,000 & 225 & $2.58\times10^{-8}$ & 1.00\\
 Local & vs.\ no idempotency & 100,000 & 183 & 0.015 & 0.63\\
 Local pre-final & vs.\ no validation & 500,000 & 192 & 0.0053 & 0.71\\
-Local final & vs.\ no validation & 500,000 & 225 & $6.8\times10^{-6}$ & 1.00\\
+Local final & vs.\ no validation & 500,000 & 225 & $2.58\times10^{-8}$ & 1.00\\
 Local & vs.\ no idempotency & 500,000 & 173 & 0.038 & 0.54\\
 EC2 & vs.\ no validation & 10,000 & 225 & $2.0\times10^{-5}$ & 1.00\\
 EC2 & vs.\ no idempotency & 10,000 & 17 & $8.8\times10^{-5}$ & $-$0.85\\
@@ -788,7 +788,7 @@ must not be quoted for the durable architecture. A randomised-order memory
 sweep against the same RDS sink ($n=10$ per cell) gave median handler
 runtimes at 100,000/500,000 rows of 6.252/28.831~s at 512~MB,
 4.166/18.471~s at 1024~MB, 3.251/13.464~s at 1769~MB and 3.848/14.539~s at
-3008~MB. Memory tuning still helps up to about one vCPU. The sweep and main runs
+3008~MB. This RDS sweep is supporting, variable evidence only: the primary evidence for saturation near 1769~MB (about one vCPU) is the balanced SQLite sweep above, and the RDS sweep does not independently establish an optimal memory allocation. The sweep and main runs
 disagree at the same configuration, however: at 1769~MB and 100,000 rows
 the sweep median is 3.251~s (IQR [3.123, 3.988], range 2.955--4.301~s,
 $n=10$) against the main sequential median 2.322~s (IQR [2.300, 2.413],
@@ -1148,9 +1148,9 @@ at 1769~MB is comparable to EC2 latency at 100,000--500,000 rows; final validati
 small-team volumes on the SQLite sink, and on the RDS sink provided EC2 pays for the same shared database (so the store term cancels): SQLite-sink compute is
 \$0.000030/run at 100,000 rows and \$0.000138/run at 500,000 rows,
 while RDS-sink compute is about \$0.000067 and \$0.000346 per run
-respectively, with RDS-sink break-evens of about 121,900 and 23,700
-runs/month before store cost. But the margin collapses against modelled scheduled
-EC2 and modelled self-terminating EC2 costs 1.4--2.4$\times$ Lambda per
+respectively, with estimated compute-only RDS-sink break-evens of about 121,900 and 23,700
+runs/month before RDS instance/storage cost (billed durations not recovered; estimated from median handler runtime). But the margin collapses against modelled scheduled
+EC2 (1~h/day assumption for the 2,428/month SQLite-sink figure) and modelled self-terminating EC2 costs 1.4--2.4$\times$ Lambda per
 500,000-row run, leaving zero idle
 cost and
 event-triggered freshness as its robust advantages. In a single batch, ten distinct files took 315.3~s together versus an estimated 33~s sequentially (not measured), at roughly \$0.008 compute per file; contention at the shared sink is the likely cause, and this is not a general scaling claim. Bulk-copy distinct-file scaling reached 4.41/3.94$\times$ throughput at concurrency 10 for wide/skewed files. \textbf{Practical recommendations} (distinct from the findings above):
