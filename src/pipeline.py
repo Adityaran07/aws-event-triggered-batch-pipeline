@@ -43,8 +43,10 @@ def validate(row, seen_ids):
         return "type_error"
     if price <= 0:
         return "invalid_price"
-    if volume < 0:
+    if volume < 0 or volume > 10**9:
         return "invalid_volume"
+    if len(str(row["symbol"]).strip()) > 16:
+        return "symbol_too_long"
     return None
 
 def init_db(db_path):

@@ -1,4 +1,4 @@
-% Cluster Computing version v14 (30 Dec 2026): sn-jnl iicol two-column,
+% Cluster Computing version v15 (30 Dec 2026): sn-jnl iicol two-column,
 \documentclass[pdflatex,sn-basic,Numbered,iicol]{sn-jnl}
 \usepackage{graphicx}%
 \usepackage{booktabs}%
@@ -812,7 +812,7 @@ showed up to 9 database connections and about 21--27\% CPU utilisation
 during the batch, so the slowdown is not explained by recorded row-lock
 waits alone and its mechanism remains unidentified. The cost consequence is large: ten files together took 315.3~s, while
 running them one after another at the 3.316~s sequential median wall time
-would take an estimated about 33~s ($10\times3.316$~s; this sequential total was not measured). At the 282.3~s median handler duration, Lambda
+would take an estimated 33~s ($10\times3.316$~s; this sequential total was not measured). At the 282.3~s median handler duration, Lambda
 compute is roughly \$0.008 per file, about 120 times the \$0.000067
 sequential estimate. This comes from a single batch and must not be
 generalised as a scaling law. No 1/5/25/50-file
@@ -939,7 +939,7 @@ Table~\ref{tab:cost} uses these figures throughout. Concurrent delivery
 changes this completely in the single distinct-file batch: at the 282.3~s
 median handler duration, compute is roughly \$0.008 per file, about 120
 times the sequential estimate, and ten files took 315.3~s together versus
-an estimated about 33~s sequentially ($10\times$ the 3.316~s median; not measured); that single batch is not a scaling law. S3 terms are the same order as compute: about \$0.0000154/file in
+an estimated 33~s sequentially ($10\times$ the 3.316~s median; not measured); that single batch is not a scaling law. S3 terms are the same order as compute: about \$0.0000154/file in
 requests plus, if the 25.23~MB input is retained a month, \$0.000588 storage,
 so a retained-file first-month total at 500,000 rows is roughly \$0.00074
 (AWS bills S3 storage per GiB-month)
@@ -990,7 +990,7 @@ RDS storage at \$0.131/GB-month, about \$17.95/month in total. If both
 architectures share the same always-on RDS instance this term cancels in
 the comparison; if only the Lambda architecture carries it, it adds
 \$17.95 divided by monthly runs to each run (about \$0.000147/run at
-121,900 runs/month, comparable to the Lambda compute itself), If the Lambda
+121,900 runs/month, comparable to the Lambda compute itself). If the Lambda
 architecture alone carries the always-on RDS store (\$17.95/month), its
 fixed cost already exceeds always-on EC2 compute (\$8.176/month), so there
 is no break-even against a storeless EC2 scenario; the comparison is only
@@ -1111,7 +1111,7 @@ runs/month before store cost. But the margin collapses against modelled schedule
 EC2 and modelled self-terminating EC2 costs 1.4--2.4$\times$ Lambda per
 500,000-row run, leaving zero idle
 cost and
-event-triggered freshness as its robust advantages. In a single batch, ten distinct files took 315.3~s together versus an estimated about 33~s sequentially (not measured), at roughly \$0.008 compute per file; contention at the shared sink is the likely cause, and this is not a general scaling claim. Future work: a measured scheduled-batch arm, a large-file distinct-file
+event-triggered freshness as its robust advantages. In a single batch, ten distinct files took 315.3~s together versus an estimated 33~s sequentially (not measured), at roughly \$0.008 compute per file; contention at the shared sink is the likely cause, and this is not a general scaling claim. Future work: a measured scheduled-batch arm, a large-file distinct-file
 concurrency scaling series (here only one large-file batch and a small-file 1/2/5 series were obtained), wider
 production-like schemas, and managed
 alternatives such as Glue Data Quality under the same protocol.
